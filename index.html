@@ -2259,6 +2259,16 @@
           if (shouldResend) return alert('Yeni doğrulama bağlantısını gönderdik. Bu cihazdaki tarayıcıda aç; doğrulama sonrası otomatik giriş yapılacak.');
           return alert('E-posta adresin henüz doğrulanmamış. Gelen kutundaki doğrulama bağlantısını bu cihazdaki tarayıcıda aç; doğrulama sonrası otomatik giriş yapılacak.');
         }
+        // E-posta doğrulaması başka sekmede/cihazda tamamlandıysa Auth token'ındaki
+        // email_verified claim'i eski kalabilir. Firestore kuralları bu claim'i
+        // kontrol ettiği için profil kurtarmadan önce kullanıcıyı ve token'ı yenile.
+        await cred.user.reload();
+        if (!cred.user.emailVerified) {
+          pendingVerificationUid = null;
+          await auth.signOut();
+          return alert('E-posta doğrulaması henüz Firebase tarafından güncellenmemiş. Sayfayı yenileyip tekrar giriş yap.');
+        }
+        await cred.user.getIdToken(true);
         await finishPendingVerifiedProfile(cred.user);
         const doc = await db.collection('users').doc(cred.user.uid).get();
         if (!doc.exists) { pendingVerificationUid = null; await auth.signOut(); return alert("Bu hesabın profili bulunamadı, lütfen yeniden kaydol."); }
