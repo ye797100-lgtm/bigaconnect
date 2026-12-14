@@ -551,6 +551,206 @@
       }
     }
 
+  
+
+    /* BIGACONNECT / CAMPUS EDITORIAL SYSTEM v2
+       A campus noticeboard meets a live student network.
+       No glass cards, no dashboard tiles, no decorative honeycomb. */
+    :root {
+      --bc-paper: #f2f0e7;
+      --bc-panel: #fbfaf5;
+      --bc-card: #fffefa;
+      --bc-ink: #20251f;
+      --bc-muted: #77796e;
+      --bc-rule: #d8d5c8;
+      --bc-accent: #edc329;
+      --bc-accent-ink: #282718;
+      --bc-green: #315b46;
+      --bc-red: #b84b38;
+    }
+    html:not(.dark) body { background:var(--bc-paper) !important; color:var(--bc-ink) !important; }
+    html:not(.dark) body > .max-w-7xl {
+      max-width:1440px !important;
+      background:var(--bc-paper) !important;
+      border-left:1px solid var(--bc-rule);
+      border-right:1px solid var(--bc-rule);
+    }
+    html:not(.dark) body > .max-w-7xl > aside:first-of-type {
+      width:238px !important; flex:0 0 238px;
+      padding:24px 17px !important;
+      background:#eae8dd !important;
+      border-right:1px solid #d1cebf !important;
+    }
+    html:not(.dark) body > .max-w-7xl > main {
+      min-width:0; padding:0 30px 40px !important;
+      background:var(--bc-paper) !important;
+      border-right:1px solid var(--bc-rule) !important;
+    }
+    html:not(.dark) body > .max-w-7xl > aside:last-of-type {
+      width:292px !important; flex:0 0 292px;
+      padding:25px 17px !important;
+      background:#eeece3 !important;
+    }
+    /* Wordmark: typography leads, mascot is a small signature. */
+    body > .max-w-7xl > aside:first-of-type > div:first-child > div:first-child {
+      padding:0 5px 20px !important;
+      margin-bottom:22px !important;
+      border-bottom:2px solid var(--bc-ink);
+    }
+    body > .max-w-7xl > aside:first-of-type > div:first-child > div:first-child > span {
+      font-size:23px !important; letter-spacing:-1.5px !important;
+    }
+    body > .max-w-7xl > aside:first-of-type .brand-mark img {
+      width:34px !important; height:34px !important;
+      filter:none !important;
+    }
+    html:not(.dark) .menu-btn {
+      min-height:43px; padding:10px 12px !important;
+      border-radius:3px !important; border:0 !important;
+      color:#4c5047 !important; font-size:13px !important;
+      font-weight:700 !important; letter-spacing:-.1px;
+      background:transparent !important;
+    }
+    html:not(.dark) .menu-btn i { width:19px; color:#77796e !important; font-size:15px !important; }
+    html:not(.dark) .menu-btn:hover { background:#dedbcf !important; color:#1f261f !important; }
+    html:not(.dark) .menu-btn.bg-yellow-400 {
+      position:relative; background:#f7e6a6 !important;
+      color:#25271e !important; box-shadow:inset 3px 0 #c39412 !important;
+    }
+    html:not(.dark) .menu-btn.bg-yellow-400 i { color:#8b6811 !important; }
+    /* Top bar becomes a masthead, not a floating app toolbar. */
+    html:not(.dark) main > div:first-child {
+      min-height:78px; margin:0 0 22px !important;
+      padding:19px 0 15px !important;
+      border-bottom:2px solid var(--bc-ink) !important;
+    }
+    html:not(.dark) #pageTitle {
+      font-size:25px !important; font-weight:900 !important;
+      letter-spacing:-1.1px !important; color:var(--bc-ink) !important;
+    }
+    html:not(.dark) main > div:first-child > div:last-child {
+      border:1px solid var(--bc-rule) !important;
+      background:var(--bc-panel) !important; border-radius:3px !important;
+      box-shadow:none !important;
+    }
+    /* The feed is one continuous reading column. Posts are separated by rules. */
+    #contentTimeline { gap:0 !important; }
+    #contentTimeline > div:first-child {
+      position:relative; padding:17px 18px 14px !important;
+      border:1px solid #d6c994 !important; border-top:4px solid var(--bc-accent) !important;
+      border-radius:3px !important; box-shadow:none !important;
+      background:#fffdf3 !important;
+    }
+    #postText {
+      min-height:88px; border:0 !important; border-radius:0 !important;
+      background:transparent !important; padding:7px 2px !important;
+      font-size:15px !important; line-height:1.6;
+      box-shadow:none !important;
+    }
+    #postText:focus { outline:none !important; box-shadow:none !important; }
+    #contentTimeline > div:first-child > div:last-child {
+      border-top:1px solid #e4dfcb !important; padding-top:12px !important;
+    }
+    #contentTimeline > div:first-child button[onclick="sharePost()"] {
+      border-radius:3px !important; padding:9px 20px !important;
+      background:var(--bc-ink) !important; color:#fff !important;
+      font-weight:800; box-shadow:none !important;
+    }
+    #timeline { gap:0 !important; }
+    .post-card {
+      margin:0 !important; padding:21px 18px 17px !important;
+      border:0 !important; border-bottom:1px solid var(--bc-rule) !important;
+      border-radius:0 !important; box-shadow:none !important;
+      background:var(--bc-card) !important;
+    }
+    .post-card:first-child { border-top:1px solid var(--bc-rule) !important; }
+    .post-card:hover { background:#fffdf5 !important; }
+    .post-card > div:first-child { margin-bottom:10px !important; }
+    .post-card h4 { font-size:13px !important; font-weight:850 !important; letter-spacing:-.2px; }
+    .post-card p { font-size:14px !important; line-height:1.7 !important; }
+    .post-card > div:last-child {
+      border-top:1px solid #ece9df !important;
+      padding-top:12px !important; margin-top:14px;
+    }
+    .post-card button { border-radius:3px !important; }
+    /* Right rail: compact campus bulletin, not a stack of dashboard cards. */
+    html:not(.dark) body > .max-w-7xl > aside:last-of-type > div {
+      border:0 !important; border-top:2px solid var(--bc-ink) !important;
+      border-radius:0 !important; padding:14px 2px 17px !important;
+      background:transparent !important; box-shadow:none !important;
+    }
+    html:not(.dark) body > .max-w-7xl > aside:last-of-type h3 {
+      color:var(--bc-ink) !important; font-size:13px !important;
+      letter-spacing:-.25px;
+    }
+    html:not(.dark) body > .max-w-7xl > aside:last-of-type h3 i { color:#a47b0c !important; }
+    html:not(.dark) body > .max-w-7xl > aside:last-of-type .bees-body > div,
+    html:not(.dark) body > .max-w-7xl > aside:last-of-type .newcomers-body > div {
+      border:1px dashed #cbc7b8 !important; border-radius:3px !important;
+      background:#f5f3eb !important;
+    }
+    /* Section headers and content surfaces share the same editorial rules. */
+    html:not(.dark) .page-content > .bg-white,
+    html:not(.dark) .page-content section.bg-white {
+      border:1px solid var(--bc-rule) !important;
+      border-radius:3px !important; box-shadow:none !important;
+      background:var(--bc-card) !important;
+    }
+    html:not(.dark) .page-content h3 { letter-spacing:-.45px; }
+    html:not(.dark) input, html:not(.dark) select, html:not(.dark) textarea {
+      border-radius:3px !important; box-shadow:none !important;
+    }
+    /* Distinct, restrained control language. */
+    button, input, select, textarea { border-radius:3px; }
+    button:focus-visible, a:focus-visible, input:focus-visible,
+    select:focus-visible, textarea:focus-visible {
+      outline:2px solid #b58a16 !important; outline-offset:2px;
+    }
+    /* Dark mode gets the same hierarchy, not a generic charcoal inversion. */
+    html.dark body { background:#171b17 !important; }
+    html.dark body > .max-w-7xl { background:#171b17 !important; }
+    html.dark body > .max-w-7xl > aside:first-of-type {
+      background:#1d231e !important; border-color:#343c33 !important;
+    }
+    html.dark body > .max-w-7xl > main {
+      background:#171b17 !important; border-color:#343c33 !important;
+    }
+    html.dark body > .max-w-7xl > aside:last-of-type {
+      background:#1a201b !important;
+    }
+    html.dark main > div:first-child { border-color:#d7b43b !important; }
+    html.dark #pageTitle { color:#f3f0e5 !important; }
+    html.dark #contentTimeline > div:first-child {
+      background:#22271f !important; border-color:#5b512e !important;
+      border-top-color:#e4bd35 !important;
+    }
+    html.dark #postText { color:#f2f0e7 !important; }
+    html.dark .post-card {
+      background:#1d231e !important; border-color:#343c33 !important;
+    }
+    html.dark .post-card:hover { background:#242b24 !important; }
+    html.dark .post-card > div:last-child { border-color:#343c33 !important; }
+    html.dark body > .max-w-7xl > aside:last-of-type > div {
+      border-top-color:#d7b43b !important;
+    }
+    html.dark body > .max-w-7xl > aside:last-of-type .bees-body > div,
+    html.dark body > .max-w-7xl > aside:last-of-type .newcomers-body > div {
+      background:#222820 !important; border-color:#454b3e !important;
+    }
+    /* Small screens keep the strong masthead and uncluttered reading rhythm. */
+    @media (max-width:1023px) {
+      html:not(.dark) body > .max-w-7xl > main { padding:0 16px 28px !important; }
+      html:not(.dark) main > div:first-child { min-height:66px; margin-bottom:15px !important; }
+      html:not(.dark) #pageTitle { font-size:21px !important; }
+      #contentTimeline > div:first-child { padding:13px !important; }
+      .post-card { padding:17px 13px 14px !important; }
+    }
+    @media (max-width:640px) {
+      html:not(.dark) body > .max-w-7xl > main { padding:0 11px 24px !important; }
+      html:not(.dark) main > div:first-child { padding:13px 0 11px !important; }
+      #postText { min-height:75px; font-size:14px !important; }
+    }
+
   </style>
 </head>
 <body class="bg-yellow-50/30 dark:bg-gray-900 text-gray-800 dark:text-gray-100 font-sans min-h-screen transition-colors duration-200">
