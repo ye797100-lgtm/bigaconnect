@@ -2095,20 +2095,45 @@
     async function finishPendingVerifiedProfile(user, database = db) {
       if (!user || !user.uid || !user.emailVerified) return false;
       let pending;
-      try { pending = JSON.parse(localStorage.getItem(PENDING_PROFILE_KEY) || 'null'); } catch (_) { return false; }
-      if (!pending || pending.uid !== user.uid || String(pending.email || '').toLowerCase() !== String(user.email || '').toLowerCase()) return false;
+      try { pending = JSON.parse(localStorage.getItem(PENDING_PROFILE_KEY) || 'null'); } catch (_) { pending = null; }
       const userRef = database.collection('users').doc(user.uid);
-      const handleRef = database.collection('handles').doc(pending.handle);
       const existingProfile = await userRef.get();
       if (existingProfile.exists) {
-        localStorage.removeItem(PENDING_PROFILE_KEY);
+        if (pending && pending.uid === user.uid) localStorage.removeItem(PENDING_PROFILE_KEY);
         return true;
       }
+
+      // Eski kayıt akışında Auth hesabı oluşup profil yazılamamış olabilir.
+      // Böyle bir hesap için doğrulanmış kullanıcıya güvenli profil kurtarma sun.
+      if (!pending || pending.uid !== user.uid || String(pending.email || '').toLowerCase() !== String(user.email || '').toLowerCase()) {
+        const suggested = String((user.email || '').split('@')[0] || '').toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 20);
+        const name = (window.prompt('Hesabın doğrulanmış ancak profil kaydın eksik. Adını ve soyadını yaz:') || '').trim().slice(0, 40);
+        if (!name) return false;
+        const handle = (window.prompt('Kullanıcı adını belirle (3-20 karakter, a-z, 0-9 ve _):', suggested) || '').trim().replace(/^@/, '').toLowerCase();
+        if (!/^[a-z0-9_]{3,20}$/.test(handle)) {
+          alert('Kullanıcı adı 3-20 karakter olmalı; yalnızca a-z, rakam ve _ kullanabilirsin.');
+          return false;
+        }
+        pending = {
+          uid: user.uid,
+          email: user.email,
+          handle,
+          profile: {
+            uid: user.uid, name, handle, dept: '', classNum: '', privacy: 'public',
+            avatarUrl: '', bannerUrl: '', bio: 'Biga kampüsünde vızıldamaya hazır.',
+            joinedAt: Date.now(), following: [], buzzes: [], bookmarks: [], notifications: []
+          }
+        };
+      }
+
+      const handleRef = database.collection('handles').doc(pending.handle);
       const existingHandle = await handleRef.get();
       if (existingHandle.exists && existingHandle.data().uid !== user.uid) {
-        throw new Error('Bu kullanıcı adı doğrulama sırasında başka biri tarafından alınmış. Destek ekibiyle iletişime geç.');
+        alert('Bu kullanıcı adı alınmış. Farklı bir kullanıcı adı seçerek tekrar giriş yap.');
+        localStorage.removeItem(PENDING_PROFILE_KEY);
+        return false;
       }
-      const batch = db.batch();
+      const batch = database.batch();
       batch.set(userRef, pending.profile);
       batch.set(handleRef, { uid: user.uid });
       await batch.commit();
