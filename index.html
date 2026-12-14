@@ -1313,6 +1313,7 @@
             alert('BigaConnect’e girmek için e-posta adresini doğrulamalısın. Gelen kutuna gönderdiğimiz bağlantıya tıkla.');
             return;
           }
+          await finishPendingVerifiedProfile(u);
           const doc = await boundDb.collection('users').doc(u.uid).get();
           if (stateVersion !== authStateVersion || auth !== boundAuth || !boundAuth.currentUser || boundAuth.currentUser.uid !== u.uid) return;
           if (!doc.exists) {
@@ -1571,12 +1572,13 @@
             verifyButton.textContent = 'Doğrulanıyor…';
             try {
               await auth.applyActionCode(actionCode);
-              // Yalnızca doğrulanan e-posta ile aynı hesaba ait oturumu otomatik aç.
-              // Başka bir hesap bu tarayıcıda açıksa yanlış hesaba yönlendirme yapma.
+              // Aynı tarayıcıdaki kayıt oturumunda bekleyen profil, e-posta
+              // doğrulandıktan sonra ve güvenlik kuralları izin verirken yazılır.
               if (auth.currentUser) {
                 await auth.currentUser.reload();
                 const activeEmail = String(auth.currentUser.email || '').trim().toLowerCase();
                 if (verifiedEmail && activeEmail === verifiedEmail && auth.currentUser.emailVerified) {
+                  await finishPendingVerifiedProfile(auth.currentUser);
                   window.location.replace(window.location.pathname);
                   return;
                 }
@@ -2088,6 +2090,32 @@
       document.getElementById('reply-img-input-' + postId).value = "";
     }
 
+    const PENDING_PROFILE_KEY = 'biga_pending_verified_profile';
+
+    async function finishPendingVerifiedProfile(user) {
+      if (!user || !user.uid || !user.emailVerified) return false;
+      let pending;
+      try { pending = JSON.parse(localStorage.getItem(PENDING_PROFILE_KEY) || 'null'); } catch (_) { return false; }
+      if (!pending || pending.uid !== user.uid || String(pending.email || '').toLowerCase() !== String(user.email || '').toLowerCase()) return false;
+      const userRef = db.collection('users').doc(user.uid);
+      const handleRef = db.collection('handles').doc(pending.handle);
+      const existingProfile = await userRef.get();
+      if (existingProfile.exists) {
+        localStorage.removeItem(PENDING_PROFILE_KEY);
+        return true;
+      }
+      const existingHandle = await handleRef.get();
+      if (existingHandle.exists && existingHandle.data().uid !== user.uid) {
+        throw new Error('Bu kullanıcı adı doğrulama sırasında başka biri tarafından alınmış. Destek ekibiyle iletişime geç.');
+      }
+      const batch = db.batch();
+      batch.set(userRef, pending.profile);
+      batch.set(handleRef, { uid: user.uid });
+      await batch.commit();
+      localStorage.removeItem(PENDING_PROFILE_KEY);
+      return true;
+    }
+
     async function saveUserToCloud(userData) {
       const { notifications, ...rest } = userData; // bildirimleri ezme (başkaları ekliyor)
       try {
@@ -2128,17 +2156,18 @@
           following: [], buzzes: [], bookmarks: [], notifications: []
         };
 
-        // Önce Firestore kayıtlarını tamamla. E-posta daha sonra gönderilir;
-        // böylece başarısız kayıt işlemi geçersiz doğrulama bağlantısı üretmez.
-        await db.collection('users').doc(cred.user.uid).set(newUser);
-        profileCreated = true;
-        await db.collection('handles').doc(handle).set({ uid: cred.user.uid });
-        handleCreated = true;
+        // Firestore kuralları yalnızca doğrulanmış e-postalara yazma izni verir.
+        // Profil taslağını bu tarayıcıda sakla; doğrulama tamamlanınca oluştur.
+        localStorage.setItem(PENDING_PROFILE_KEY, JSON.stringify({
+          uid: cred.user.uid,
+          email,
+          handle,
+          profile: newUser
+        }));
       } catch (err) {
         pendingVerificationUid = null;
         if (cred) {
-          if (handleCreated) await db.collection('handles').doc(handle).delete().catch(() => {});
-          if (profileCreated) await db.collection('users').doc(cred.user.uid).delete().catch(() => {});
+          localStorage.removeItem(PENDING_PROFILE_KEY);
           await cred.user.delete().catch(() => {});
         }
         alert(authErrorText(err));
@@ -2205,6 +2234,7 @@
           if (shouldResend) return alert('Yeni doğrulama bağlantısını gönderdik. Bu cihazdaki tarayıcıda aç; doğrulama sonrası otomatik giriş yapılacak.');
           return alert('E-posta adresin henüz doğrulanmamış. Gelen kutundaki doğrulama bağlantısını bu cihazdaki tarayıcıda aç; doğrulama sonrası otomatik giriş yapılacak.');
         }
+        await finishPendingVerifiedProfile(cred.user);
         const doc = await db.collection('users').doc(cred.user.uid).get();
         if (!doc.exists) { pendingVerificationUid = null; await auth.signOut(); return alert("Bu hesabın profili bulunamadı, lütfen yeniden kaydol."); }
         const user = doc.data();
