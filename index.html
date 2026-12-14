@@ -654,6 +654,7 @@
         <button onclick="openAuthModal('login'); closeMobileDrawer();" class="py-2.5 bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white font-extrabold rounded-xl text-xs text-center">Giriş Yap</button>
         <button onclick="openAuthModal('register'); closeMobileDrawer();" class="py-2.5 bg-yellow-400 text-gray-900 font-extrabold rounded-xl text-xs text-center">Kaydol</button>
       </div>
+      <button id="mobileAccountSwitcherBtn" onclick="openAccountSwitcher(); closeMobileDrawer();" class="w-full py-2.5 bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-white font-extrabold rounded-xl text-xs hidden"><i class="fa-solid fa-users mr-1"></i> Hesaplar</button>
       <button id="mobileDrawerLogoutBtn" onclick="handleLogout(); closeMobileDrawer();" class="w-full py-2.5 bg-red-100 text-red-700 font-extrabold rounded-xl text-xs hidden">Çıkış Yap</button>
     </div>
   </aside>
@@ -687,6 +688,7 @@
           <button onclick="openAuthModal('login')" class="py-2 px-2 bg-gray-100 dark:bg-gray-700 hover:bg-yellow-200 dark:hover:bg-gray-600 text-gray-900 dark:text-white font-extrabold rounded-xl text-[11px] transition text-center shadow-sm">Giriş Yap</button>
           <button onclick="openAuthModal('register')" class="py-2 px-2 bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-extrabold rounded-xl text-[11px] transition text-center shadow-sm">Hesap Oluştur</button>
         </div>
+        <button id="accountSwitcherBtn" onclick="openAccountSwitcher()" class="w-full py-2 bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-white font-extrabold rounded-xl text-xs transition hidden"><i class="fa-solid fa-users mr-1"></i> Hesaplar</button>
         <button id="logoutBtn" onclick="handleLogout()" class="w-full py-2 bg-red-100 dark:bg-red-900/30 hover:bg-red-200 dark:hover:bg-red-900/50 text-red-700 dark:text-red-300 font-extrabold rounded-xl text-xs transition hidden"><i class="fa-solid fa-right-from-bracket mr-1"></i> Çıkış Yap</button>
       </div>
     </aside>
@@ -1115,6 +1117,21 @@
     </div>
   </div>
 
+  <!-- İKİNCİL HESAP EKLE MODALI -->
+  <div id="addAccountModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-[130] flex items-center justify-center p-4">
+    <section class="bg-white dark:bg-gray-800 p-6 max-w-sm w-full border-2 border-yellow-400 shadow-2xl relative">
+      <button type="button" onclick="closeAddAccount()" class="absolute top-4 right-4 text-gray-400" aria-label="Kapat"><i class="fa-solid fa-xmark"></i></button>
+      <h3 class="font-black text-xl text-gray-900 dark:text-white mb-1">Başka hesap ekle</h3>
+      <p class="text-xs text-gray-500 dark:text-gray-400 mb-5">Mevcut hesabından çıkmadan diğer hesabına giriş yap.</p>
+      <form id="addAccountForm" onsubmit="addSecondaryAccount(event)" class="space-y-3">
+        <input id="addAccountEmail" type="email" required autocomplete="username" placeholder="E-posta adresi" class="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 dark:bg-gray-900 dark:text-white text-sm">
+        <input id="addAccountPassword" type="password" required autocomplete="current-password" placeholder="Şifre" class="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 dark:bg-gray-900 dark:text-white text-sm">
+        <button id="addAccountSubmit" type="submit" class="w-full py-3 bg-yellow-400 text-gray-900 font-extrabold text-sm">Hesabı ekle</button>
+      </form>
+      <p class="text-[11px] text-gray-400 mt-3">Şifren kaydedilmez. Oturum, Firebase'in güvenli cihaz oturumu ile saklanır.</p>
+    </section>
+  </div>
+
   <!-- PROFİL DÜZENLEME MODALI -->
   <div id="profileModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white dark:bg-gray-800 rounded-3xl p-6 max-w-sm w-full border-2 border-yellow-400 shadow-2xl relative max-h-[90vh] overflow-y-auto">
@@ -1219,12 +1236,230 @@
     if (!firebase.apps.length) {
       firebase.initializeApp(firebaseConfig);
     }
-    const db = firebase.firestore();
-    const auth = firebase.auth();
-    // Firebase oturumu cihaz başına saklanır; giriş/kayıt başlamadan kalıcılığı hazırla.
-    // Bir cihazdaki giriş diğer cihazın oturumunu geçersiz kılmaz.
-    const authPersistenceReady = auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)
+    let activeFirebaseApp = firebase.app();
+    let activeAppName = '[DEFAULT]';
+    let db = activeFirebaseApp.firestore();
+    let auth = activeFirebaseApp.auth();
+    let authPersistenceReady = auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)
       .catch(e => { console.warn('Oturum kalıcılığı ayarlanamadı:', e); return false; });
+    let authStateUnsubscribe = null;
+    let authStateVersion = 0;
+    const accountApps = new Map([['[DEFAULT]', activeFirebaseApp]]);
+    const ACCOUNT_REGISTRY_KEY = 'biga_saved_accounts_v1';
+    function readSavedAccounts() {
+      try { const value = JSON.parse(localStorage.getItem(ACCOUNT_REGISTRY_KEY) || '[]'); return Array.isArray(value) ? value : []; }
+      catch (_) { return []; }
+    }
+    function writeSavedAccounts(items) {
+      const unique = new Map();
+      items.forEach(item => { if (item && item.appName && item.uid) unique.set(item.appName, item); });
+      localStorage.setItem(ACCOUNT_REGISTRY_KEY, JSON.stringify([...unique.values()]));
+    }
+    function rememberActiveAccount(user, profile) {
+      if (!user || !profile) return;
+      const items = readSavedAccounts().filter(x => x.appName !== activeAppName);
+      items.push({ appName: activeAppName, uid: user.uid, name: profile.name || user.email || 'BigaConnect hesabı', handle: profile.handle || '', avatarUrl: profile.avatarUrl || '' });
+      writeSavedAccounts(items);
+      renderAccountSwitcher();
+    }
+    function activateFirebaseApp(app, appName) {
+      if (authStateUnsubscribe) { authStateUnsubscribe(); authStateUnsubscribe = null; }
+      ++authStateVersion;
+      activeFirebaseApp = app;
+      activeAppName = appName;
+      db = app.firestore();
+      auth = app.auth();
+      authPersistenceReady = auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)
+        .catch(e => { console.warn('Oturum kalıcılığı ayarlanamadı:', e); return false; });
+      localStorage.setItem('biga_active_account_app', appName);
+    }
+    async function restoreAccountSessions() {
+      const saved = readSavedAccounts();
+      for (const item of saved) {
+        if (!item.appName || item.appName === '[DEFAULT]') continue;
+        try {
+          const app = firebase.apps.find(x => x.name === item.appName) || firebase.initializeApp(firebaseConfig, item.appName);
+          accountApps.set(item.appName, app);
+          await app.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+        } catch (e) { console.warn('Ek hesap oturumu geri yüklenemedi:', e); }
+      }
+      const selected = localStorage.getItem('biga_active_account_app') || '[DEFAULT]';
+      const app = accountApps.get(selected) || accountApps.get('[DEFAULT]');
+      activateFirebaseApp(app, app.name);
+      renderAccountSwitcher();
+    }
+    function bindAuthStateListener() {
+      if (authStateUnsubscribe) authStateUnsubscribe();
+      const boundAuth = auth, boundDb = db, boundAppName = activeAppName;
+      const stateVersion = ++authStateVersion;
+      authStateUnsubscribe = boundAuth.onAuthStateChanged(async (u) => {
+        if (stateVersion !== authStateVersion || auth !== boundAuth) return;
+        if (!u) {
+          viewingUserData = null;
+          updateLoginState(false);
+          renderAccountSwitcher();
+          return;
+        }
+        if (pendingVerificationUid === u.uid) return;
+        try {
+          await u.reload();
+          if (stateVersion !== authStateVersion || auth !== boundAuth || !boundAuth.currentUser || boundAuth.currentUser.uid !== u.uid) return;
+          if (u.emailVerified) await u.getIdToken(true);
+          if (!u.emailVerified) {
+            await boundAuth.signOut();
+            updateLoginState(false);
+            alert('BigaConnect’e girmek için e-posta adresini doğrulamalısın. Gelen kutuna gönderdiğimiz bağlantıya tıkla.');
+            return;
+          }
+          const doc = await boundDb.collection('users').doc(u.uid).get();
+          if (stateVersion !== authStateVersion || auth !== boundAuth || !boundAuth.currentUser || boundAuth.currentUser.uid !== u.uid) return;
+          if (!doc.exists) {
+            console.error('Firebase Auth hesabı var ancak users profili bulunamadı:', u.uid);
+            await boundAuth.signOut();
+            return;
+          }
+          const data = doc.data();
+          if (data.joinedAt === undefined && u.metadata && u.metadata.creationTime) {
+            data.joinedAt = Date.parse(u.metadata.creationTime) || 0;
+            boundDb.collection('users').doc(u.uid).update({ joinedAt: data.joinedAt }).catch(() => {});
+          }
+          if (activeAppName !== boundAppName) return;
+          rememberActiveAccount(u, data);
+          updateLoginState(true, data);
+        } catch (e) {
+          if (stateVersion !== authStateVersion || auth !== boundAuth) return;
+          console.error('Profil yüklenemedi:', e);
+          updateLoginState(false);
+          if (e && (e.code === 'permission-denied' || e.code === 'firestore/permission-denied')) {
+            alert('Oturum açıldı ancak profilin okunamadı. Firestore güvenlik kurallarını kontrol et.');
+            await boundAuth.signOut().catch(() => {});
+          }
+        }
+      });
+    }
+    function ensureAccountSwitcherModal() {
+      let modal = document.getElementById('accountSwitcherModal');
+      if (modal) return modal;
+      modal = document.createElement('div');
+      modal.id = 'accountSwitcherModal';
+      modal.className = 'hidden fixed inset-0 z-[120] bg-black/60 backdrop-blur-sm p-3 flex items-center justify-center';
+      modal.innerHTML = `<section class="w-full max-w-sm max-h-[85vh] overflow-y-auto bg-white dark:bg-gray-800 border border-yellow-300 dark:border-gray-700 shadow-2xl">
+        <header class="flex items-center justify-between px-4 py-4 border-b border-gray-100 dark:border-gray-700"><div><h3 class="font-black text-lg text-gray-900 dark:text-white">Hesaplar</h3><p class="text-xs text-gray-500">Bu cihazdaki BigaConnect hesapları</p></div><button type="button" onclick="closeAccountSwitcher()" class="w-8 h-8 text-gray-500" aria-label="Kapat"><i class="fa-solid fa-xmark"></i></button></header>
+        <div id="accountSwitcherList" class="p-3 space-y-2"></div>
+        <div class="p-3 pt-0"><button type="button" onclick="openAddAccount()" class="w-full py-3 bg-yellow-400 text-gray-900 font-extrabold text-sm"><i class="fa-solid fa-plus mr-2"></i>Başka hesap ekle</button></div>
+      </section>`;
+      modal.addEventListener('click', e => { if (e.target === modal) closeAccountSwitcher(); });
+      document.body.appendChild(modal);
+      return modal;
+    }
+    function renderAccountSwitcher() {
+      const list = document.getElementById('accountSwitcherList');
+      if (!list) return;
+      const items = readSavedAccounts();
+      list.innerHTML = items.length ? '' : '<p class="text-sm text-gray-500 text-center py-5">Henüz eklenmiş başka hesap yok.</p>';
+      items.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-2 border border-gray-200 dark:border-gray-700 p-2';
+        const avatar = safeImageUrl(item.avatarUrl);
+        row.innerHTML = `<div class="w-10 h-10 rounded-full overflow-hidden bg-yellow-100 shrink-0">${avatar ? `<img src="${esc(avatar)}" class="w-full h-full object-cover" alt="">` : '<div class="w-full h-full grid place-items-center text-yellow-700"><i class="fa-solid fa-user"></i></div>'}</div><div class="min-w-0 flex-1"><div class="font-bold text-sm text-gray-900 dark:text-white truncate">${esc(item.name || 'BigaConnect hesabı')}</div><div class="text-xs text-gray-500 truncate">@${esc(item.handle || '')}</div>${item.appName === activeAppName ? '<div class="text-[10px] font-bold text-yellow-600">Şu an açık</div>' : ''}</div><button type="button" class="switch-account px-2 py-2 text-xs font-bold bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-white" data-app="${esc(item.appName)}">${item.appName === activeAppName ? 'Açık' : 'Geçiş'}</button><button type="button" class="remove-account px-2 py-2 text-xs text-red-600" data-app="${esc(item.appName)}" title="Hesabı bu cihazdan kaldır"><i class="fa-solid fa-trash"></i></button>`;
+        row.querySelector('.switch-account').addEventListener('click', () => switchAccount(item.appName));
+        row.querySelector('.remove-account').addEventListener('click', () => removeSavedAccount(item.appName));
+        list.appendChild(row);
+      });
+    }
+    function openAccountSwitcher() {
+      if (!isLoggedIn) return openAuthModal('login');
+      ensureAccountSwitcherModal().classList.remove('hidden');
+      renderAccountSwitcher();
+    }
+    function closeAccountSwitcher() {
+      const modal = document.getElementById('accountSwitcherModal');
+      if (modal) modal.classList.add('hidden');
+    }
+    function openAddAccount() {
+      closeAccountSwitcher();
+      const modal = document.getElementById('addAccountModal');
+      if (modal) { modal.classList.remove('hidden'); document.getElementById('addAccountEmail').focus(); }
+    }
+    function closeAddAccount() {
+      const modal = document.getElementById('addAccountModal');
+      if (modal) modal.classList.add('hidden');
+    }
+    async function addSecondaryAccount(event) {
+      event.preventDefault();
+      const email = document.getElementById('addAccountEmail').value.trim().toLowerCase();
+      const password = document.getElementById('addAccountPassword').value;
+      const submit = document.getElementById('addAccountSubmit');
+      submit.disabled = true; submit.textContent = 'Hesap kontrol ediliyor…';
+      let app = null;
+      try {
+        await authPersistenceReady;
+        const appName = 'biga_account_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+        app = firebase.initializeApp(firebaseConfig, appName);
+        const secondaryAuth = app.auth();
+        await secondaryAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+        const credential = await secondaryAuth.signInWithEmailAndPassword(email, password);
+        await credential.user.reload();
+        if (!credential.user.emailVerified) {
+          try { secondaryAuth.languageCode = 'tr'; await credential.user.sendEmailVerification(); } catch (_) {}
+          await secondaryAuth.signOut();
+          throw { code: 'auth/email-not-verified', message: 'Önce bu hesabın e-posta adresini doğrulamalısın. Doğrulama bağlantısını gönderdik.' };
+        }
+        const profileDoc = await app.firestore().collection('users').doc(credential.user.uid).get();
+        if (!profileDoc.exists) throw new Error('Bu hesabın BigaConnect profili bulunamadı.');
+        const profile = profileDoc.data();
+        const existing = readSavedAccounts().find(x => x.uid === credential.user.uid);
+        if (existing) {
+          await secondaryAuth.signOut();
+          await app.delete();
+          app = accountApps.get(existing.appName) || firebase.apps.find(x => x.name === existing.appName);
+          if (!app) throw new Error('Bu hesap daha önce eklenmiş ancak oturumu bulunamadı. Hesabı kaldırıp yeniden ekle.');
+          accountApps.set(existing.appName, app);
+          activateFirebaseApp(app, existing.appName);
+        } else {
+          accountApps.set(appName, app);
+          const items = readSavedAccounts();
+          items.push({ appName, uid: credential.user.uid, name: profile.name || email, handle: profile.handle || '', avatarUrl: profile.avatarUrl || '' });
+          writeSavedAccounts(items);
+          activateFirebaseApp(app, appName);
+        }
+        bindAuthStateListener();
+        closeAddAccount();
+        document.getElementById('addAccountForm').reset();
+      } catch (error) {
+        console.error('İkincil hesap eklenemedi:', error);
+        alert(error.code === 'auth/email-not-verified' ? error.message : authErrorText(error));
+        if (app && app.name !== activeAppName) {
+          try { await app.auth().signOut(); await app.delete(); } catch (_) {}
+        }
+      } finally {
+        submit.disabled = false; submit.textContent = 'Hesabı ekle';
+      }
+    }
+    async function switchAccount(appName) {
+      const app = accountApps.get(appName) || firebase.apps.find(x => x.name === appName);
+      if (!app) return alert('Bu hesabın oturumu bulunamadı. Hesabı kaldırıp yeniden ekle.');
+      accountApps.set(appName, app);
+      activateFirebaseApp(app, appName);
+      bindAuthStateListener();
+      closeAccountSwitcher();
+      if (!app.auth().currentUser) openAuthModal('login');
+    }
+    async function removeSavedAccount(appName) {
+      if (!confirm('Bu hesabı yalnızca bu cihazdaki hesap listesinden kaldırmak istiyor musun? Firebase hesabın silinmez.')) return;
+      const items = readSavedAccounts().filter(x => x.appName !== appName);
+      writeSavedAccounts(items);
+      const app = accountApps.get(appName) || firebase.apps.find(x => x.name === appName);
+      if (app && appName !== activeAppName) {
+        try { await app.auth().signOut(); await app.delete(); } catch (e) { console.warn(e); }
+        accountApps.delete(appName);
+      } else if (appName === activeAppName) {
+        const fallback = accountApps.get('[DEFAULT]');
+        activateFirebaseApp(fallback, '[DEFAULT]');
+        bindAuthStateListener();
+      }
+      renderAccountSwitcher();
+    }
     try { firebase.analytics(); } catch (e) {}
     const FV = firebase.firestore.FieldValue;
 
@@ -1369,51 +1604,9 @@
       localStorage.removeItem('biga_current_user'); // eski sürümden kalan (şifre içeren) veriyi temizle
       // authPersistenceReady Firebase başlatılırken oluşturuldu; burada tekrar değiştirme.
 
-      let authStateVersion = 0;
-      auth.onAuthStateChanged(async (u) => {
-        const stateVersion = ++authStateVersion;
-        if (!u) {
-          viewingUserData = null;
-          updateLoginState(false);
-          return;
-        }
-        // Kayıt/giriş akışı doğrulamayı kendisi tamamlıyor; oturumu erken açma.
-        if (pendingVerificationUid === u.uid) return;
-        try {
-          await u.reload();
-          if (stateVersion !== authStateVersion || !auth.currentUser || auth.currentUser.uid !== u.uid) return;
-          if (u.emailVerified) await u.getIdToken(true);
-          if (!u.emailVerified) {
-            await auth.signOut();
-            updateLoginState(false);
-            alert('BigaConnect’e girmek için e-posta adresini doğrulamalısın. Gelen kutuna gönderdiğimiz bağlantıya tıkla.');
-            return;
-          }
-          const doc = await db.collection('users').doc(u.uid).get();
-          // Eski bir kullanıcı yükleme isteği, çıkıştan veya hesap değişiminden sonra
-          // arayüzü yeniden giriş yapılmış gibi gösteremez.
-          if (stateVersion !== authStateVersion || !auth.currentUser || auth.currentUser.uid !== u.uid) return;
-          if (!doc.exists) {
-            console.error('Firebase Auth hesabı var ancak users profili bulunamadı:', u.uid);
-            await auth.signOut();
-            return;
-          }
-          const d0 = doc.data();
-          if (d0.joinedAt === undefined && u.metadata && u.metadata.creationTime) {
-            d0.joinedAt = Date.parse(u.metadata.creationTime) || 0;
-            db.collection('users').doc(u.uid).update({ joinedAt: d0.joinedAt }).catch(() => {});
-          }
-          updateLoginState(true, d0);
-        } catch (e) {
-          if (stateVersion !== authStateVersion) return;
-          console.error('Profil yüklenemedi:', e);
-          updateLoginState(false);
-          if (e && (e.code === 'permission-denied' || e.code === 'firestore/permission-denied')) {
-            alert('Oturum açıldı ancak profilin okunamadı. Firestore güvenlik kuralları users/' + u.uid + ' erişimini engelliyor.');
-            await auth.signOut().catch(() => {});
-          }
-        }
-      });
+      await restoreAccountSessions();
+      bindAuthStateListener();
+
     });
 
     function openMobileDrawer() {
@@ -1466,6 +1659,8 @@
       const logoutBtn = document.getElementById('logoutBtn');
       const mobileAuthGroup = document.getElementById('mobileDrawerAuthGroup');
       const mobileLogoutBtn = document.getElementById('mobileDrawerLogoutBtn');
+      const accountSwitcherBtn = document.getElementById('accountSwitcherBtn');
+      const mobileAccountSwitcherBtn = document.getElementById('mobileAccountSwitcherBtn');
 
       const profileLoggedOutView = document.getElementById('profileLoggedOutView');
       const profileLoggedInView = document.getElementById('profileLoggedInView');
@@ -1481,6 +1676,8 @@
         if (logoutBtn) logoutBtn.classList.remove('hidden');
         if (mobileAuthGroup) mobileAuthGroup.classList.add('hidden');
         if (mobileLogoutBtn) mobileLogoutBtn.classList.remove('hidden');
+        if (accountSwitcherBtn) accountSwitcherBtn.classList.remove('hidden');
+        if (mobileAccountSwitcherBtn) mobileAccountSwitcherBtn.classList.remove('hidden');
 
         if (profileLoggedOutView) profileLoggedOutView.classList.add('hidden');
         if (profileLoggedInView) profileLoggedInView.classList.remove('hidden');
@@ -1501,6 +1698,8 @@
         if (logoutBtn) logoutBtn.classList.add('hidden');
         if (mobileAuthGroup) mobileAuthGroup.classList.remove('hidden');
         if (mobileLogoutBtn) mobileLogoutBtn.classList.add('hidden');
+        if (accountSwitcherBtn) accountSwitcherBtn.classList.add('hidden');
+        if (mobileAccountSwitcherBtn) mobileAccountSwitcherBtn.classList.add('hidden');
 
         if (profileLoggedOutView) profileLoggedOutView.classList.remove('hidden');
         if (profileLoggedInView) profileLoggedInView.classList.add('hidden');
@@ -1998,6 +2197,7 @@
         const user = doc.data();
         ['following', 'buzzes', 'bookmarks', 'notifications'].forEach(k => { if (!user[k]) user[k] = []; });
         pendingVerificationUid = null;
+        rememberActiveAccount(cred.user, user);
         updateLoginState(true, user);
         closeAuthModal();
       } catch (err) {
