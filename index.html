@@ -1300,7 +1300,9 @@
           renderAccountSwitcher();
           return;
         }
-        if (pendingVerificationUid === u.uid) return;
+        // Giriş/kayıt akışı kendi doğrulamasını ve profil yüklemesini tamamlayana kadar
+        // Auth dinleyicisi paralel bir oturum kontrolü başlatmasın.
+        if (authFlowInProgress || pendingVerificationUid === u.uid) return;
         try {
           await u.reload();
           if (stateVersion !== authStateVersion || auth !== boundAuth || !boundAuth.currentUser || boundAuth.currentUser.uid !== u.uid) return;
@@ -1533,6 +1535,7 @@
 
     let isLoggedIn = false;
     let pendingVerificationUid = null;
+    let authFlowInProgress = false;
     let currentUserData = null;
     let viewingUserData = null; // Ziyaret edilen başka bir kullanıcının verisi
     let selectedPostImageBase64 = "";
@@ -2170,6 +2173,8 @@
 
     async function handleLogin(e) {
       e.preventDefault();
+      if (authFlowInProgress) return;
+      authFlowInProgress = true;
       const email = document.getElementById('loginIdentifier').value.trim().toLowerCase();
       const password = document.getElementById('loginPassword').value;
       let loginUid = null;
@@ -2214,7 +2219,7 @@
         // okuması ağ/izin hatası verirse cihazdaki geçerli Auth oturumunu silme.
         // Kullanıcı sayfayı yenileyerek profil yüklemesini yeniden deneyebilir.
         const authError = !!(err && typeof err.code === 'string' && err.code.startsWith('auth/'));
-        if (loginUid && auth.currentUser && auth.currentUser.uid === loginUid && authError) {
+        if (loginUid && auth.currentUser && auth.currentUser.uid === loginUid && authError && !['auth/network-request-failed', 'auth/timeout'].includes(err.code)) {
           await auth.signOut().catch(() => {});
         } else if (loginUid && auth.currentUser && auth.currentUser.uid === loginUid) {
           updateLoginState(false);
@@ -2226,6 +2231,8 @@
           try { if (await tryClaimLegacy(email, password)) return; } catch (e2) { return alert(authErrorText(e2)); }
         }
         alert(authErrorText(err));
+      } finally {
+        authFlowInProgress = false;
       }
     }
 
