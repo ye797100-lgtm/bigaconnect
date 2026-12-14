@@ -312,6 +312,245 @@
     }
 
 
+
+    /* BIGACONNECT DESIGN SYSTEM — campus editorial, not a dashboard template. */
+    :root {
+      --bc-ink: #252a23;
+      --bc-muted: #73776d;
+      --bc-paper: #f3f1e8;
+      --bc-surface: #fffefa;
+      --bc-line: #dfdccf;
+      --bc-yellow: #e5b72b;
+      --bc-yellow-soft: #f7edc8;
+      --bc-radius-card: 5px;
+      --bc-radius-control: 4px;
+    }
+
+    html:not(.dark) body {
+      background: var(--bc-paper) !important;
+      color: var(--bc-ink) !important;
+    }
+    html:not(.dark) body > .max-w-7xl {
+      background: var(--bc-paper);
+    }
+    html:not(.dark) body > .max-w-7xl > aside:first-of-type {
+      background: #fbfaf5 !important;
+      border-color: var(--bc-line) !important;
+      box-shadow: 1px 0 0 rgba(40, 44, 34, .025) !important;
+    }
+    html:not(.dark) body > .max-w-7xl > main {
+      background: #f5f3ec;
+      border-color: var(--bc-line) !important;
+    }
+    html:not(.dark) body > .max-w-7xl > aside:last-of-type {
+      background: #f8f6ef;
+      border-color: var(--bc-line) !important;
+    }
+    html:not(.dark) main > div:first-child {
+      border-color: #d9d5c8 !important;
+    }
+    html:not(.dark) main .page-content .bg-white,
+    html:not(.dark) #mobileDrawer {
+      background: var(--bc-surface) !important;
+    }
+    html:not(.dark) main .page-content .border-yellow-200,
+    html:not(.dark) main .page-content .border-yellow-300,
+    html:not(.dark) aside.border-yellow-200 {
+      border-color: var(--bc-line) !important;
+    }
+    html:not(.dark) #contentTimeline > div:first-child {
+      border-top: 3px solid var(--bc-yellow) !important;
+    }
+    html:not(.dark) .menu-btn {
+      color: #4a4e44 !important;
+      border: 1px solid transparent;
+      background: transparent !important;
+    }
+    html:not(.dark) .menu-btn:hover {
+      background: #f1eddf !important;
+      color: #222820 !important;
+    }
+    html:not(.dark) .menu-btn.bg-yellow-400 {
+      background: #f2df9e !important;
+      color: #292b20 !important;
+      border-color: #e4cf87 !important;
+      box-shadow: inset 3px 0 0 #b78b17 !important;
+    }
+    html:not(.dark) #pageTitle {
+      color: #252a23 !important;
+      letter-spacing: -.035em;
+    }
+    html:not(.dark) .page-content h3,
+    html:not(.dark) .page-content h4 {
+      color: #282d25;
+    }
+    html:not(.dark) input,
+    html:not(.dark) select,
+    html:not(.dark) textarea {
+      background-color: #fffefa;
+      border-color: #d8d4c7;
+      color: #252a23;
+    }
+    html:not(.dark) input::placeholder,
+    html:not(.dark) textarea::placeholder {
+      color: #99988d;
+    }
+
+    /* Profile editor: a deliberate account panel with its own hierarchy. */
+    #profileModal {
+      background: rgba(23, 26, 21, .68) !important;
+      backdrop-filter: blur(3px);
+    }
+    #profileModal .profile-editor-panel {
+      width: min(100%, 620px) !important;
+      max-width: 620px !important;
+      padding: 0 !important;
+      border: 1px solid #d8bd67 !important;
+      border-top: 5px solid #e1b52d !important;
+      border-radius: 5px !important;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, .28) !important;
+    }
+    #profileModal .profile-editor-panel > button {
+      top: 20px;
+      right: 20px;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(120, 120, 100, .22);
+      background: rgba(128, 128, 100, .07);
+      border-radius: 4px !important;
+    }
+    #profileModal .profile-editor-heading {
+      padding: 25px 28px 20px;
+      border-bottom: 1px solid #e7e2d4;
+      background: linear-gradient(110deg, #fbf7e9 0%, #fffefa 70%);
+    }
+    #profileModal .profile-editor-kicker {
+      display: block;
+      margin-bottom: 8px;
+      color: #9a7417;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .14em;
+    }
+    #profileModal .profile-editor-heading h3 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: -.04em;
+    }
+    #profileModal .profile-editor-heading p {
+      margin: 7px 38px 0 0;
+      color: #77786e;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    #profileModal .profile-editor-form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 17px 16px !important;
+      padding: 23px 28px 27px;
+    }
+    #profileModal .profile-editor-form > div {
+      min-width: 0;
+    }
+    #profileModal .profile-editor-form > div:nth-child(5),
+    #profileModal .profile-editor-form > div:nth-child(6),
+    #profileModal .profile-editor-form > button {
+      grid-column: 1 / -1;
+    }
+    #profileModal .profile-editor-form label {
+      margin-bottom: 7px;
+      color: #55594f !important;
+      font-size: 11px !important;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    #profileModal .profile-editor-form input,
+    #profileModal .profile-editor-form select,
+    #profileModal .profile-editor-form textarea {
+      min-height: 43px;
+      padding: 10px 12px !important;
+      border: 1px solid #d9d5c9 !important;
+      border-radius: 4px !important;
+      background: #fffefa !important;
+      color: #252a23 !important;
+      font-size: 13px !important;
+      box-shadow: none !important;
+    }
+    #profileModal .profile-editor-form textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+    #profileModal .profile-editor-form input:focus,
+    #profileModal .profile-editor-form select:focus,
+    #profileModal .profile-editor-form textarea:focus {
+      outline: 2px solid rgba(219, 174, 43, .25);
+      border-color: #c69b25 !important;
+      box-shadow: none !important;
+    }
+    #profileModal .profile-editor-form input[readonly] {
+      background: #f1f0e9 !important;
+      color: #88897f !important;
+    }
+    #profileModal .profile-editor-form button[type="submit"] {
+      min-height: 46px;
+      margin-top: 3px;
+      border: 1px solid #c99d25;
+      border-radius: 4px !important;
+      background: #e9bd3c !important;
+      color: #28291f !important;
+      font-size: 12px !important;
+      font-weight: 900;
+      letter-spacing: .015em;
+      box-shadow: none !important;
+    }
+    #profileModal .profile-editor-form button[type="submit"]:hover {
+      background: #dcae2b !important;
+    }
+    html.dark #profileModal .profile-editor-heading {
+      background: #242820;
+      border-color: #3b4035;
+    }
+    html.dark #profileModal .profile-editor-heading h3 {
+      color: #f2f0e5 !important;
+    }
+    html.dark #profileModal .profile-editor-heading p {
+      color: #b0b3a8;
+    }
+    html.dark #profileModal .profile-editor-form label {
+      color: #d0d2c7 !important;
+    }
+    html.dark #profileModal .profile-editor-form input,
+    html.dark #profileModal .profile-editor-form select,
+    html.dark #profileModal .profile-editor-form textarea {
+      background: #1d211b !important;
+      border-color: #454a3e !important;
+      color: #f1f0e7 !important;
+    }
+    html.dark #profileModal .profile-editor-form input[readonly] {
+      background: #292d25 !important;
+      color: #9da193 !important;
+    }
+
+    @media (max-width: 640px) {
+      #profileModal .profile-editor-panel {
+        max-height: 88dvh;
+      }
+      #profileModal .profile-editor-heading {
+        padding: 21px 18px 16px;
+      }
+      #profileModal .profile-editor-form {
+        grid-template-columns: 1fr;
+        gap: 14px !important;
+        padding: 18px;
+      }
+      #profileModal .profile-editor-form > div,
+      #profileModal .profile-editor-form > button {
+        grid-column: 1;
+      }
+    }
+
   </style>
 </head>
 <body class="bg-yellow-50/30 dark:bg-gray-900 text-gray-800 dark:text-gray-100 font-sans min-h-screen transition-colors duration-200">
@@ -765,7 +1004,7 @@
 
   <!-- HESAP OLUŞTUR MODALI -->
   <div id="registerModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-gray-800 rounded-3xl p-6 max-w-sm w-full border-2 border-yellow-400 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+    <div class="profile-editor-panel bg-white dark:bg-gray-800 rounded-3xl p-6 max-w-sm w-full border-2 border-yellow-400 shadow-2xl relative max-h-[90vh] overflow-y-auto">
       <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600"><i class="fa-solid fa-xmark text-lg"></i></button>
       <div class="text-center mb-4">
         <div class="text-2xl mb-1 text-yellow-500"><i class="fa-solid fa-hexagon"></i></div>
@@ -857,8 +1096,12 @@
   <div id="profileModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white dark:bg-gray-800 rounded-3xl p-6 max-w-sm w-full border-2 border-yellow-400 shadow-2xl relative max-h-[90vh] overflow-y-auto">
       <button onclick="closeProfileModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600"><i class="fa-solid fa-xmark text-lg"></i></button>
-      <h3 class="font-black text-lg text-gray-900 dark:text-white mb-4">Profilini Özelleştir</h3>
-      <form onsubmit="saveProfile(event)" class="space-y-3">
+      <div class="profile-editor-heading">
+        <span class="profile-editor-kicker">HESAP / KİŞİSEL BİLGİLER</span>
+        <h3 class="font-black text-xl text-gray-900 dark:text-white">Profilini düzenle</h3>
+        <p>Profil bilgilerini güncelle ve kampüsteki kimliğini tamamla.</p>
+      </div>
+      <form onsubmit="saveProfile(event)" class="space-y-3 profile-editor-form">
         <div>
           <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">Ad Soyad</label>
           <input type="text" id="editName" value="" class="w-full px-3.5 py-2 rounded-xl border border-gray-200 dark:border-gray-700 dark:bg-gray-900 text-xs dark:text-white focus:ring-2 focus:ring-yellow-400">
