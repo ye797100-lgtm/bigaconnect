@@ -1238,7 +1238,7 @@
     }
     let activeFirebaseApp = firebase.app();
     let activeAppName = '[DEFAULT]';
-    let db = activeFirebaseApp.firestore();
+    let db = firebase.firestore(activeFirebaseApp);
     let auth = activeFirebaseApp.auth();
     let authPersistenceReady = auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)
       .catch(e => { console.warn('Oturum kalıcılığı ayarlanamadı:', e); return false; });
@@ -1267,7 +1267,7 @@
       ++authStateVersion;
       activeFirebaseApp = app;
       activeAppName = appName;
-      db = app.firestore();
+      db = firebase.firestore(app);
       auth = app.auth();
       authPersistenceReady = auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)
         .catch(e => { console.warn('Oturum kalıcılığı ayarlanamadı:', e); return false; });
@@ -1368,7 +1368,6 @@
       });
     }
     function openAccountSwitcher() {
-      if (!isLoggedIn) return openAuthModal('login');
       ensureAccountSwitcherModal().classList.remove('hidden');
       renderAccountSwitcher();
     }
@@ -1405,7 +1404,7 @@
           await secondaryAuth.signOut();
           throw { code: 'auth/email-not-verified', message: 'Önce bu hesabın e-posta adresini doğrulamalısın. Doğrulama bağlantısını gönderdik.' };
         }
-        const profileDoc = await app.firestore().collection('users').doc(credential.user.uid).get();
+        const profileDoc = await firebase.firestore(app).collection('users').doc(credential.user.uid).get();
         if (!profileDoc.exists) throw new Error('Bu hesabın BigaConnect profili bulunamadı.');
         const profile = profileDoc.data();
         const existing = readSavedAccounts().find(x => x.uid === credential.user.uid);
@@ -1450,13 +1449,21 @@
       const items = readSavedAccounts().filter(x => x.appName !== appName);
       writeSavedAccounts(items);
       const app = accountApps.get(appName) || firebase.apps.find(x => x.name === appName);
-      if (app && appName !== activeAppName) {
+      if (appName === activeAppName) {
+        const fallback = accountApps.get('[DEFAULT]');
+        if (appName !== '[DEFAULT]' && app) {
+          activateFirebaseApp(fallback, '[DEFAULT]');
+          bindAuthStateListener();
+          try { await app.auth().signOut(); await app.delete(); } catch (e) { console.warn(e); }
+          accountApps.delete(appName);
+        } else {
+          await auth.signOut().catch(() => {});
+          activateFirebaseApp(fallback, '[DEFAULT]');
+          bindAuthStateListener();
+        }
+      } else if (app) {
         try { await app.auth().signOut(); await app.delete(); } catch (e) { console.warn(e); }
         accountApps.delete(appName);
-      } else if (appName === activeAppName) {
-        const fallback = accountApps.get('[DEFAULT]');
-        activateFirebaseApp(fallback, '[DEFAULT]');
-        bindAuthStateListener();
       }
       renderAccountSwitcher();
     }
@@ -1698,8 +1705,9 @@
         if (logoutBtn) logoutBtn.classList.add('hidden');
         if (mobileAuthGroup) mobileAuthGroup.classList.remove('hidden');
         if (mobileLogoutBtn) mobileLogoutBtn.classList.add('hidden');
-        if (accountSwitcherBtn) accountSwitcherBtn.classList.add('hidden');
-        if (mobileAccountSwitcherBtn) mobileAccountSwitcherBtn.classList.add('hidden');
+        const hasSavedAccounts = readSavedAccounts().length > 0;
+        if (accountSwitcherBtn) accountSwitcherBtn.classList.toggle('hidden', !hasSavedAccounts);
+        if (mobileAccountSwitcherBtn) mobileAccountSwitcherBtn.classList.toggle('hidden', !hasSavedAccounts);
 
         if (profileLoggedOutView) profileLoggedOutView.classList.remove('hidden');
         if (profileLoggedInView) profileLoggedInView.classList.add('hidden');
