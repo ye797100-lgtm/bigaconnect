@@ -1313,7 +1313,7 @@
             alert('BigaConnect’e girmek için e-posta adresini doğrulamalısın. Gelen kutuna gönderdiğimiz bağlantıya tıkla.');
             return;
           }
-          await finishPendingVerifiedProfile(u);
+          await finishPendingVerifiedProfile(u, boundDb);
           const doc = await boundDb.collection('users').doc(u.uid).get();
           if (stateVersion !== authStateVersion || auth !== boundAuth || !boundAuth.currentUser || boundAuth.currentUser.uid !== u.uid) return;
           if (!doc.exists) {
@@ -2092,13 +2092,13 @@
 
     const PENDING_PROFILE_KEY = 'biga_pending_verified_profile';
 
-    async function finishPendingVerifiedProfile(user) {
+    async function finishPendingVerifiedProfile(user, database = db) {
       if (!user || !user.uid || !user.emailVerified) return false;
       let pending;
       try { pending = JSON.parse(localStorage.getItem(PENDING_PROFILE_KEY) || 'null'); } catch (_) { return false; }
       if (!pending || pending.uid !== user.uid || String(pending.email || '').toLowerCase() !== String(user.email || '').toLowerCase()) return false;
-      const userRef = db.collection('users').doc(user.uid);
-      const handleRef = db.collection('handles').doc(pending.handle);
+      const userRef = database.collection('users').doc(user.uid);
+      const handleRef = database.collection('handles').doc(pending.handle);
       const existingProfile = await userRef.get();
       if (existingProfile.exists) {
         localStorage.removeItem(PENDING_PROFILE_KEY);
