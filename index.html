@@ -212,6 +212,55 @@
       #profileLoggedInView #profTabLikes { font-size: 9.5px; }
     }
 
+  
+
+    /* BIGACONNECT UI REFINEMENT: sharper geometry, same brand identity */
+    :root {
+      --bc-radius-card: 7px;
+      --bc-radius-control: 5px;
+      --bc-border: rgba(31, 41, 55, .13);
+    }
+    /* Replace oversized soft corners without touching circular avatars and marks. */
+    .rounded-3xl, .rounded-2xl, .rounded-xl, .rounded-lg,
+    .rounded-md, .rounded-sm, .rounded,
+    .rounded-t-3xl, .rounded-t-2xl, .rounded-t-xl, .rounded-t-lg,
+    .rounded-b-3xl, .rounded-b-2xl, .rounded-b-xl, .rounded-b-lg,
+    .rounded-l-2xl, .rounded-l-xl, .rounded-r-2xl, .rounded-r-xl {
+      border-radius: var(--bc-radius-card) !important;
+    }
+    button:not(.rounded-full), a[role="button"]:not(.rounded-full),
+    input, select, textarea {
+      border-radius: var(--bc-radius-control);
+    }
+    /* Keep true circles circular: avatars, profile photos and the bee mark. */
+    .rounded-full, img.rounded-full, [class*="avatar"] img {
+      border-radius: 9999px !important;
+    }
+    /* More defined surfaces instead of floating, pillowy cards. */
+    .bg-white.rounded-3xl, .bg-white.rounded-2xl,
+    .bg-white.rounded-xl, .dark .bg-gray-800.rounded-2xl,
+    .dark .bg-gray-800.rounded-xl {
+      border: 1px solid var(--bc-border);
+      box-shadow: 0 1px 3px rgba(17, 24, 39, .055);
+    }
+    /* Tighter, more deliberate motion. Existing functional transitions remain. */
+    *, *::before, *::after {
+      scroll-behavior: auto;
+    }
+    .transition-all, .transition-colors, .transition-shadow,
+    .transition-transform {
+      transition-duration: 140ms !important;
+      transition-timing-function: ease-out !important;
+    }
+    /* Navigation and action controls should read as crisp controls, not bubbles. */
+    .menu-btn-mobile, nav button, main button:not(.rounded-full) {
+      box-shadow: none;
+    }
+    .menu-btn-mobile {
+      border-radius: 5px !important;
+    }
+    /* Keep the established yellow / charcoal / white palette and all brand assets. */
+
   </style>
 </head>
 <body class="bg-yellow-50/30 dark:bg-gray-900 text-gray-800 dark:text-gray-100 font-sans min-h-screen transition-colors duration-200">
