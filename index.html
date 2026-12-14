@@ -551,6 +551,27 @@
       }
     }
 
+  
+    /* Keep the entire uploaded photo visible on every screen size. */
+    .post-image-frame {
+      width:100%;
+      max-height: min(78vh, 900px);
+      background:rgba(127,127,127,.06);
+    }
+    .post-image-frame .post-image-full {
+      display:block;
+      width:100%;
+      height:auto;
+      max-height:min(78vh, 900px);
+      object-fit:contain;
+      object-position:center;
+      margin:0 auto;
+    }
+    @media (max-width:640px) {
+      .post-image-frame { max-height:78vh; }
+      .post-image-frame .post-image-full { max-height:78vh; }
+    }
+
   </style>
 </head>
 <body class="bg-yellow-50/30 dark:bg-gray-900 text-gray-800 dark:text-gray-100 font-sans min-h-screen transition-colors duration-200">
@@ -2536,7 +2557,7 @@
       const walk = (r, d) => replyCard(r, d) + (kids[r.id] || []).slice().sort((a, b) => (a.ts || 0) - (b.ts || 0)).map(k => walk(k, Math.min(d + 1, 3))).join('');
       let repliesHTML = roots.map(r => walk(r, 0)).join('');
 
-      let postImageHTML = imageUrl ? `<div class="rounded-xl overflow-hidden max-h-72 border border-gray-200 dark:border-gray-700"><img src="${imageUrl}" class="w-full h-full object-cover"></div>` : '';
+      let postImageHTML = imageUrl ? `<div class="post-image-frame rounded-xl overflow-hidden border border-gray-200 dark:border-gray-700"><img src="${imageUrl}" class="post-image-full" alt="Gönderi görseli" loading="lazy"></div>` : '';
 
       newPost.innerHTML = `
         <div class="flex items-center justify-between mb-2">
