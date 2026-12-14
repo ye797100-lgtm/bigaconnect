@@ -261,6 +261,57 @@
     }
     /* Keep the established yellow / charcoal / white palette and all brand assets. */
 
+    /* BIGACONNECT: remove generic AI-template styling, retain the product identity. */
+    :root {
+      --bc-radius-card: 6px;
+      --bc-radius-control: 4px;
+      --bc-line: #e5e7eb;
+      --bc-ink: #202124;
+    }
+    /* Cards should feel like parts of one social product, not floating template tiles. */
+    .bg-white.rounded-3xl, .bg-white.rounded-2xl, .bg-white.rounded-xl,
+    .dark .bg-gray-800.rounded-3xl, .dark .bg-gray-800.rounded-2xl,
+    .dark .bg-gray-800.rounded-xl {
+      box-shadow: none !important;
+      border: 1px solid var(--bc-line) !important;
+    }
+    /* Remove ornamental glass/blur treatments; keep the actual drawer and dialogs usable. */
+    .backdrop-blur, .backdrop-blur-sm, .backdrop-blur-md,
+    .backdrop-blur-lg { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+    /* Avoid the familiar pill-button / oversized card treatment. */
+    button:not(.rounded-full), a[role="button"]:not(.rounded-full) {
+      box-shadow: none !important;
+      text-shadow: none !important;
+    }
+    .border-2 { border-width: 1px !important; }
+    /* Functional status feedback stays; decorative floating/pulsing effects go. */
+    .coming-soon-card { animation: none !important; }
+    .animate-bee { animation-duration: 3.8s; }
+    /* More deliberate interaction: no exaggerated scaling or spring-like movement. */
+    button, a, [role="button"] {
+      transition-duration: 120ms !important;
+      transition-timing-function: linear !important;
+    }
+    button:active:not(.rounded-full), a[role="button"]:active {
+      transform: none !important;
+    }
+    /* Stronger hierarchy without changing the established yellow/charcoal palette. */
+    h1, h2, h3, .font-black {
+      letter-spacing: -0.018em;
+    }
+    /* Feed and side panels use clear separators rather than decorative depth. */
+    .page-content .shadow, .page-content .shadow-sm,
+    .page-content .shadow-md, .page-content .shadow-lg,
+    aside .shadow, aside .shadow-sm, aside .shadow-md {
+      box-shadow: none !important;
+    }
+    .page-content .border-yellow-200,
+    .page-content .border-yellow-300,
+    aside .border-yellow-200 {
+      border-color: rgba(234, 179, 8, .42) !important;
+    }
+
+
   </style>
 </head>
 <body class="bg-yellow-50/30 dark:bg-gray-900 text-gray-800 dark:text-gray-100 font-sans min-h-screen transition-colors duration-200">
