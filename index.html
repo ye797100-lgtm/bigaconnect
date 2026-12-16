@@ -870,321 +870,19 @@
       }
     }
 
-    /* Correct the ceiling: only the center column header is black. Sidebars remain untouched. */
-    html:not(.dark) body > div.max-w-7xl > main {
-      background:#f3f0e7 !important;
-      background-image:none !important;
-    }
-    html:not(.dark) body > div.max-w-7xl > main > div:first-child {
-      background:linear-gradient(180deg,#303030 0%,#171717 100%) !important;
-      color:#fff !important;
-      width:calc(100% + 3rem) !important;
-      margin:-1.5rem -1.5rem 1.1rem !important;
-      min-height:66px !important;
-      padding:15px 24px !important;
-      border:0 !important;
-      border-bottom:1px solid #5a5a5a !important;
-      border-radius:0 !important;
-      box-shadow:0 5px 0 rgba(0,0,0,.24),0 9px 14px rgba(0,0,0,.16) !important;
-      position:relative !important;
-      z-index:1 !important;
-    }
-    html:not(.dark) body > div.max-w-7xl > main > div:first-child:after {
-      content:"";
-      position:absolute;
-      left:0;right:0;bottom:-7px;height:7px;
-      background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,0));
-      pointer-events:none;
-    }
-    html:not(.dark) #pageTitle {
-      color:#fff !important;
-      text-shadow:0 1px 2px #000 !important;
-    }
-    /* The feed and post cards use warm paper, never a navy/blue surface. */
-    html:not(.dark) #contentTimeline,
-    html:not(.dark) #timeline,
-    html:not(.dark) #contentTimeline > div,
-    html:not(.dark) #contentTimeline .bg-white,
-    html:not(.dark) #contentTimeline [class*="bg-slate-"],
-    html:not(.dark) #contentTimeline [class*="bg-blue-"] {
-      background-color:#fffdf6 !important;
-    }
-    html:not(.dark) #contentTimeline > div,
-    html:not(.dark) #timeline > div {
-      border-color:#d7cba8 !important;
-      box-shadow:0 4px 10px rgba(43,34,13,.17),0 1px 0 rgba(255,255,255,.95) inset !important;
-    }
-    /* Keep the original person silhouette; give its existing yellow palette a subtle 2000s bevel. */
-    html:not(.dark) #userAvatarHeader,
-    html:not(.dark) #profileLoggedInView .rounded-full.bg-amber-200,
-    html:not(.dark) #profileAvatarInitials {
-      background:linear-gradient(180deg,#fff5b8 0%,#f6d84e 48%,#dba51d 100%) !important;
-      border-color:#d1a62d !important;
-      box-shadow:0 2px 5px rgba(70,49,5,.28),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 0 rgba(125,83,4,.18) !important;
-    }
-    html:not(.dark) #userAvatarHeaderInitials svg,
-    html:not(.dark) #profileAvatarInitials svg {
-      filter:drop-shadow(0 1px 0 rgba(255,255,255,.55)) !important;
-    }
-    @media(max-width:1023px) {
-      html:not(.dark) body > div.max-w-7xl > main > div:first-child {
-        width:calc(100% + 1.5rem) !important;
-        margin:-.75rem -.75rem 1rem !important;
-        padding:13px 16px !important;
-      }
-    }
-\n  
-    
-    /* FINAL CORRECTION: preserve the left sidebar; style the feed, control tiles and avatar in place. */
-    /* Day mode: the left navigation column is intentionally left untouched. */
-    html:not(.dark) body > div.max-w-7xl > main > div:first-child {
-      background:linear-gradient(180deg,#292929 0%,#090909 100%) !important;
-      border:0 !important;
-      border-bottom:4px solid #e1b52e !important;
-      border-radius:0 !important;
-      box-shadow:0 5px 0 rgba(0,0,0,.28),0 10px 18px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.13) !important;
-      position:relative !important;
-      z-index:2 !important;
-    }
-    /* Never turn the desktop left sidebar black in day mode. */
-    html:not(.dark) body > div.max-w-7xl > aside:first-of-type {
-      background:#fbfaf5 !important;
-      color:#252a23 !important;
+
+    /* BigaConnect unified visual system: one continuous ceiling, calm idle controls,
+       and a single clearly selected navigation item. */
+    :root {
+      --bc-ceiling:#111;
+      --bc-ceiling-edge:#d9ae32;
+      --bc-paper:#f3f0e7;
+      --bc-paper-panel:#fffdf7;
+      --bc-charcoal:#202020;
+      --bc-charcoal-panel:#292929;
+      --bc-gold:#d7ad36;
     }
 
-    /* Feed cards: remove any inherited navy/transparent treatment in both themes. */
-    html:not(.dark) #contentTimeline .post-card,
-    html:not(.dark) #contentTimeline .reply-card,
-    html:not(.dark) #contentTimeline > div {
-      background:linear-gradient(180deg,#fffefa 0%,#f5f1e5 100%) !important;
-      color:#282820 !important;
-      border:1px solid #d6c18a !important;
-      box-shadow:0 4px 0 rgba(126,94,24,.12),0 7px 14px rgba(46,35,10,.18),inset 0 1px 0 #fff !important;
-    }
-    html.dark #contentTimeline .post-card,
-    html.dark #contentTimeline .reply-card,
-    html.dark #contentTimeline > div {
-      background:linear-gradient(180deg,#292929 0%,#191919 100%) !important;
-      color:#f4f0e5 !important;
-      border:1px solid #4b4536 !important;
-      box-shadow:0 4px 0 rgba(0,0,0,.32),0 7px 14px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.08) !important;
-    }
-
-    /* Weekly bees, newcomers and right-side content: solid surfaces, not navy glass. */
-    html.dark body > div.max-w-7xl > aside:last-of-type,
-    html.dark body > div.max-w-7xl > aside:last-of-type > div,
-    html.dark body > div.max-w-7xl > aside:last-of-type .bg-white,
-    html.dark body > div.max-w-7xl > aside:last-of-type .bg-gray-800 {
-      background:linear-gradient(180deg,#292929 0%,#191919 100%) !important;
-      border-color:#4b4536 !important;
-      box-shadow:0 4px 0 rgba(0,0,0,.28),0 7px 14px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.08) !important;
-    }
-    html:not(.dark) body > div.max-w-7xl > aside:last-of-type .bg-white,
-    html:not(.dark) #contentExplore > .bg-white,
-    html:not(.dark) #contentNewcomers > .bg-white {
-      background:linear-gradient(180deg,#fffefa 0%,#f4efdf 100%) !important;
-      border-color:#d8c58f !important;
-      box-shadow:0 4px 0 rgba(126,94,24,.12),0 7px 14px rgba(46,35,10,.17),inset 0 1px 0 #fff !important;
-    }
-    html.dark body > div.max-w-7xl > aside:last-of-type .bees-body button,
-    html.dark body > div.max-w-7xl > aside:last-of-type .newcomers-body button {
-      background:linear-gradient(180deg,#303030 0%,#202020 100%) !important;
-      border:1px solid #4a4435 !important;
-      box-shadow:0 2px 4px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.08) !important;
-    }
-    html:not(.dark) body > div.max-w-7xl > aside:last-of-type .bees-body button,
-    html:not(.dark) body > div.max-w-7xl > aside:last-of-type .newcomers-body button {
-      background:linear-gradient(180deg,#fff 0%,#f4efdF 100%) !important;
-      border:1px solid #dfd1a9 !important;
-      box-shadow:0 2px 4px rgba(64,48,14,.14),inset 0 1px 0 #fff !important;
-    }
-
-    /* Theme, accounts and logout controls: black raised buttons at night, white raised buttons by day. */
-    html.dark button[onclick="toggleDarkMode()"],
-    html.dark #accountSwitcherBtn,
-    html.dark #logoutBtn,
-    html.dark #mobileAccountSwitcherBtn,
-    html.dark #mobileDrawerLogoutBtn,
-    html.dark #mobileDrawer button[onclick="toggleDarkMode()"] {
-      background:linear-gradient(180deg,#303030 0%,#181818 100%) !important;
-      color:#f7f3e8 !important;
-      border:1px solid #4c4638 !important;
-      box-shadow:0 3px 0 #090909,0 5px 9px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.12) !important;
-      text-shadow:0 1px 1px #000 !important;
-    }
-    html:not(.dark) button[onclick="toggleDarkMode()"],
-    html:not(.dark) #accountSwitcherBtn,
-    html:not(.dark) #logoutBtn,
-    html:not(.dark) #mobileAccountSwitcherBtn,
-    html:not(.dark) #mobileDrawerLogoutBtn,
-    html:not(.dark) #mobileDrawer button[onclick="toggleDarkMode()"] {
-      background:linear-gradient(180deg,#fffefa 0%,#eee8d8 100%) !important;
-      color:#343126 !important;
-      border:1px solid #d7c89e !important;
-      box-shadow:0 3px 0 rgba(117,91,31,.16),0 5px 9px rgba(50,40,15,.14),inset 0 1px 0 #fff !important;
-    }
-    html.dark #accountSwitcherBtn, html.dark #mobileAccountSwitcherBtn,
-    html:not(.dark) #accountSwitcherBtn, html:not(.dark) #mobileAccountSwitcherBtn {
-      border-color:#c9a63d !important;
-    }
-    html.dark #logoutBtn, html.dark #mobileDrawerLogoutBtn {
-      border-color:#78504a !important;
-      color:#ffd8d1 !important;
-    }
-
-    /* Keep the original plain person silhouette. Only give its yellow field a filled,
-       glossy early-web gradient and a small raised edge; no bee or replacement mascot. */
-    .post-card .bg-amber-200,
-    .reply-card .bg-amber-200,
-    .bees-body .border-amber-300,
-    .newcomers-body .border-amber-300,
-    #userAvatarHeaderInitials,
-    #profileAvatarInitials {
-      background:linear-gradient(180deg,#fff6bd 0%,#f9df69 42%,#e7b52f 72%,#bd8517 100%) !important;
-      border:2px solid #c99a27 !important;
-      box-shadow:0 2px 0 rgba(111,75,7,.3),0 4px 7px rgba(49,34,5,.2),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 0 rgba(128,82,8,.22) !important;
-      overflow:hidden !important;
-    }
-    .post-card .bg-amber-200 svg,
-    .reply-card .bg-amber-200 svg,
-    #userAvatarHeaderInitials svg,
-    #profileAvatarInitials svg {
-      filter:drop-shadow(0 1px 0 rgba(255,255,255,.5)) drop-shadow(0 1px 1px rgba(83,55,4,.2)) !important;
-    }
-    html.dark .post-card .bg-amber-800\/80,
-    html.dark .reply-card .bg-amber-800\/80 {
-      background:linear-gradient(180deg,#f9df69 0%,#e7b52f 55%,#bd8517 100%) !important;
-      border:2px solid #98701e !important;
-      box-shadow:0 2px 0 rgba(0,0,0,.4),0 4px 7px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(80,50,4,.25) !important;
-    }
-
-  
-    /* DEFINITIVE DAY HEADER: the desktop left sidebar stays paper-white.
-       Only the center column gets the full-width black ceiling, ending at the gold rule. */
-    html:not(.dark) body > div.max-w-7xl > aside:first-of-type,
-    html:not(.dark) body > div.max-w-7xl > aside:first-of-type > div,
-    html:not(.dark) body > div.max-w-7xl > aside:first-of-type > div:first-child,
-    html:not(.dark) body > div.max-w-7xl > aside:first-of-type > div:first-child > div:first-child {
-      background:#fff !important;
-      color:#29271f !important;
-      border-color:#eee4c8 !important;
-      box-shadow:none !important;
-    }
-    html:not(.dark) body > div.max-w-7xl > main > div:first-child {
-      background:linear-gradient(180deg,#252525 0%,#080808 100%) !important;
-      color:#fff !important;
-      width:calc(100% + 3rem) !important;
-      margin:-1.5rem -1.5rem 1.25rem !important;
-      min-height:88px !important;
-      box-sizing:border-box !important;
-      padding:24px 24px 17px !important;
-      border:0 !important;
-      border-bottom:4px solid #e0b52d !important;
-      border-radius:0 !important;
-      box-shadow:0 5px 0 rgba(0,0,0,.24),0 11px 18px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.12) !important;
-      position:relative !important;
-      z-index:3 !important;
-    }
-    html:not(.dark) body > div.max-w-7xl > main > div:first-child #pageTitle {
-      color:#fff !important;
-      text-shadow:0 1px 2px #000,0 0 7px rgba(255,255,255,.12) !important;
-    }
-    html:not(.dark) body > div.max-w-7xl > main {
-      background:#f3f0e7 !important;
-    }
-    @media(max-width:1023px) {
-      html:not(.dark) body > div.max-w-7xl > main > div:first-child {
-        width:calc(100% + 1.5rem) !important;
-        margin:-.75rem -.75rem 1rem !important;
-        min-height:72px !important;
-        padding:19px 16px 13px !important;
-      }
-    }
-
-    /* No navy/blue translucent UI surfaces anywhere in either theme. */
-    html:not(.dark) [class*="bg-blue-"],
-    html:not(.dark) [class*="bg-indigo-"],
-    html:not(.dark) [class*="bg-slate-"],
-    html:not(.dark) [class*="bg-gray-700/"],
-    html:not(.dark) [class*="bg-gray-800/"] {
-      background-color:#fffdf7 !important;
-    }
-    html.dark [class*="bg-blue-"],
-    html.dark [class*="bg-indigo-"],
-    html.dark [class*="bg-slate-"],
-    html.dark [class*="bg-gray-700/"],
-    html.dark [class*="bg-gray-800/"] {
-      background-color:#242424 !important;
-      background-image:linear-gradient(180deg,#303030 0%,#1d1d1d 100%) !important;
-    }
-    html.dark body,
-    html.dark body > div.max-w-7xl,
-    html.dark body > div.max-w-7xl > main,
-    html.dark body > div.max-w-7xl > aside,
-    html.dark #mobileDrawer {
-      background-color:#191919 !important;
-      background-image:none !important;
-    }
-    html.dark body > div.max-w-7xl > aside:first-of-type {
-      background:linear-gradient(180deg,#242424 0%,#171717 100%) !important;
-    }
-    html.dark .post-card, html.dark .reply-card,
-    html.dark #contentProfile .bg-gray-800,
-    html.dark #contentProfile .bg-white {
-      background:linear-gradient(180deg,#2b2b2b 0%,#1b1b1b 100%) !important;
-      border-color:#514936 !important;
-      box-shadow:0 4px 0 rgba(0,0,0,.28),0 8px 14px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.08) !important;
-    }
-
-    /* 2000s-style profile chrome: raised controls, warm metallic icons and crisp edges. */
-    #contentProfile button,
-    #contentProfile [role="button"] {
-      border-radius:5px !important;
-      box-shadow:0 2px 0 rgba(107,79,18,.18),0 4px 7px rgba(35,28,12,.14),inset 0 1px 0 rgba(255,255,255,.85) !important;
-    }
-    #contentProfile button i,
-    #contentProfile h3 i,
-    #contentProfile h4 i,
-    #contentProfile .fa-solid,
-    #contentProfile .fa-regular {
-      color:#c39420 !important;
-      filter:drop-shadow(0 1px 0 rgba(255,255,255,.72)) drop-shadow(0 1px 1px rgba(89,61,7,.25)) !important;
-      text-shadow:0 1px 0 rgba(255,255,255,.55) !important;
-    }
-    html.dark #contentProfile button i,
-    html.dark #contentProfile h3 i,
-    html.dark #contentProfile h4 i,
-    html.dark #contentProfile .fa-solid,
-    html.dark #contentProfile .fa-regular {
-      color:#f0c54c !important;
-      filter:drop-shadow(0 1px 1px rgba(0,0,0,.85)) !important;
-      text-shadow:0 1px 1px #000 !important;
-    }
-    #contentProfile .bg-yellow-100,
-    #contentProfile .bg-yellow-50,
-    #contentProfile .bg-gray-100 {
-      border:1px solid #d8c58f !important;
-      box-shadow:0 2px 0 rgba(126,94,24,.12),0 4px 7px rgba(46,35,10,.13),inset 0 1px 0 rgba(255,255,255,.95) !important;
-    }
-    html.dark #contentProfile .bg-yellow-100,
-    html.dark #contentProfile .bg-yellow-50,
-    html.dark #contentProfile .bg-gray-100 {
-      background:linear-gradient(180deg,#343434 0%,#222 100%) !important;
-      border-color:#5c4b25 !important;
-      box-shadow:0 2px 0 rgba(0,0,0,.3),0 4px 7px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.08) !important;
-    }
-    #contentProfile .border-b,
-    #contentProfile .border-t {
-      border-color:#d6c38d !important;
-    }
-    html.dark #contentProfile .border-b,
-    html.dark #contentProfile .border-t {
-      border-color:#514936 !important;
-    }
-
-  
-    
-    /* Full-width header ceiling: one continuous band behind the brand, page title and both side gutters. */
     body > div.max-w-7xl {
       position:relative !important;
       isolation:isolate !important;
@@ -1199,306 +897,315 @@
       transform:translateX(-50%);
       width:100vw;
       height:100px;
-      background:linear-gradient(180deg,#292929 0%,#080808 100%);
-      border-bottom:4px solid #dfb32b;
-      box-shadow:0 5px 0 rgba(0,0,0,.28),0 10px 18px rgba(0,0,0,.18);
+      background:linear-gradient(180deg,#242424 0%,#080808 100%);
+      border-bottom:4px solid var(--bc-ceiling-edge);
+      box-shadow:0 5px 0 rgba(0,0,0,.24),0 10px 18px rgba(0,0,0,.16);
     }
     body > div.max-w-7xl > aside,
     body > div.max-w-7xl > main {
       position:relative !important;
       z-index:1 !important;
     }
-    /* Let the continuous ceiling show through the top of both side columns. */
-    html:not(.dark) body > div.max-w-7xl > aside:first-of-type,
-    html:not(.dark) body > div.max-w-7xl > aside:last-of-type {
-      background:linear-gradient(to bottom,transparent 0,transparent 100px,#fbfaf5 100px) !important;
-    }
-    html:not(.dark) body > div.max-w-7xl > aside:first-of-type > div:first-child,
-    html:not(.dark) body > div.max-w-7xl > aside:last-of-type > div {
-      background:transparent !important;
-    }
-    html:not(.dark) body > div.max-w-7xl > aside:first-of-type > div:first-child > div:first-child span {
-      color:#fff !important;
-      text-shadow:0 1px 3px #000 !important;
-    }
-    html:not(.dark) body > div.max-w-7xl > main > div:first-child {
-      background:transparent !important;
-      background-image:none !important;
-      border:0 !important;
-      border-bottom:0 !important;
-      box-shadow:none !important;
-      margin-top:0 !important;
-      position:relative !important;
-    }
-    html.dark body > div.max-w-7xl > aside:first-of-type,
-    html.dark body > div.max-w-7xl > aside:last-of-type {
-      background:linear-gradient(to bottom,transparent 0,transparent 100px,#191919 100px) !important;
-    }
-    html.dark body > div.max-w-7xl > aside:first-of-type > div:first-child,
-    html.dark body > div.max-w-7xl > aside:last-of-type > div {
-      background:transparent !important;
-    }
-    html.dark body > div.max-w-7xl > main > div:first-child {
-      background:transparent !important;
-      background-image:none !important;
-      border:0 !important;
-      box-shadow:none !important;
-    }
-    /* Neutralize blue/navy utility surfaces, including dark-prefixed Tailwind classes. */
-    html:not(.dark) [class*="bg-blue-"],
-    html:not(.dark) [class*="bg-indigo-"],
-    html:not(.dark) [class*="bg-slate-"],
-    html:not(.dark) [class*="dark:bg-blue-"],
-    html:not(.dark) [class*="dark:bg-indigo-"],
-    html:not(.dark) [class*="dark:bg-slate-"] {
-      background-color:#fffdf7 !important;
-      background-image:none !important;
-    }
-    html.dark [class*="bg-blue-"],
-    html.dark [class*="bg-indigo-"],
-    html.dark [class*="bg-slate-"],
-    html.dark [class*="dark:bg-blue-"],
-    html.dark [class*="dark:bg-indigo-"],
-    html.dark [class*="dark:bg-slate-"] {
-      background-color:#242424 !important;
-      background-image:linear-gradient(180deg,#303030 0%,#1d1d1d 100%) !important;
-    }
-    html.dark [class~="dark:bg-gray-700"],
-    html.dark [class~="dark:bg-gray-800"],
-    html.dark [class*="dark:bg-gray-700/"],
-    html.dark [class*="dark:bg-gray-800/"] {
-      background-color:#242424 !important;
-      background-image:linear-gradient(180deg,#303030 0%,#1d1d1d 100%) !important;
-    }
-    @media(max-width:1023px) {
-      body > div.max-w-7xl::before { height:82px; }
-      html:not(.dark) body > div.max-w-7xl > main > div:first-child {
-        width:calc(100% + 1.5rem) !important;
-        margin:-.75rem -.75rem 1rem !important;
-        padding:13px 16px !important;
-      }
-    }
 
-
-
-    /* Match the full black ceiling across both themes: brand, page title and profile chip. */
-    body > div.max-w-7xl > aside:first-of-type,
-    body > div.max-w-7xl > aside:last-of-type {
-      top:4px !important;
-      margin-top:4px !important;
-      height:calc(100vh - 4px) !important;
-    }
-    html:not(.dark) body > div.max-w-7xl > aside:first-of-type {
-      background:linear-gradient(to bottom,transparent 0,transparent 100px,#fff 100px) !important;
-    }
-    html.dark body > div.max-w-7xl > aside:first-of-type {
-      background:linear-gradient(to bottom,transparent 0,transparent 100px,#191919 100px) !important;
-    }
-    html:not(.dark) body > div.max-w-7xl > aside:last-of-type {
-      background:linear-gradient(to bottom,transparent 0,transparent 100px,#f3f0e7 100px) !important;
-    }
-    html.dark body > div.max-w-7xl > aside:last-of-type {
-      background:linear-gradient(to bottom,transparent 0,transparent 100px,#191919 100px) !important;
-    }
-    body > div.max-w-7xl > aside:first-of-type > div:first-child,
-    body > div.max-w-7xl > aside:first-of-type > div:first-child > div:first-child,
-    body > div.max-w-7xl > aside:last-of-type > div:first-child {
-      background:transparent !important;
-    }
-    body > div.max-w-7xl > main > div:first-child > div:last-child {
-      background:linear-gradient(180deg,#292929 0%,#090909 100%) !important;
-      color:#fff !important;
-      border:1px solid #b58b28 !important;
-      border-radius:7px !important;
-      box-shadow:0 3px 0 #050505,0 6px 12px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.2),inset 0 -2px 0 rgba(0,0,0,.4) !important;
-    }
-    body > div.max-w-7xl > main > div:first-child > div:last-child * {
-      color:#fff !important;
-      text-shadow:0 1px 2px #000 !important;
-    }
-    body > div.max-w-7xl > aside:first-of-type > div:first-child > div:first-child span {
-      color:#fff !important;
-      text-shadow:0 1px 3px #000,0 0 6px rgba(255,255,255,.12) !important;
-    }
-
-    /* 2000s desktop-button finish: bevel, highlight, hard lower edge and a real shadow.
-       Preserve each button's existing brand/status color while giving it the same raised feel. */
-    button,
-    [role="button"],
-    .menu-btn,
-    body > div.max-w-7xl > main [onclick],
-    body > div.max-w-7xl > aside [onclick] {
-      border-radius:6px !important;
-      box-shadow:0 2px 0 rgba(74,55,14,.28),0 5px 9px rgba(22,18,8,.18),inset 0 1px 0 rgba(255,255,255,.62),inset 0 -1px 0 rgba(70,48,7,.12) !important;
-      text-shadow:0 1px 0 rgba(255,255,255,.28);
-      transition:box-shadow .14s ease,transform .14s ease,filter .14s ease !important;
-    }
-    button:hover,
-    [role="button"]:hover,
-    body > div.max-w-7xl > main [onclick]:hover,
-    body > div.max-w-7xl > aside [onclick]:hover {
-      filter:brightness(1.045) saturate(1.04);
-      box-shadow:0 3px 0 rgba(74,55,14,.3),0 7px 12px rgba(22,18,8,.22),inset 0 1px 0 rgba(255,255,255,.78),inset 0 -1px 0 rgba(70,48,7,.15) !important;
-    }
-    button:active,
-    [role="button"]:active,
-    body > div.max-w-7xl > main [onclick]:active,
-    body > div.max-w-7xl > aside [onclick]:active {
-      transform:translateY(1px);
-      box-shadow:0 1px 0 rgba(74,55,14,.25),0 2px 4px rgba(22,18,8,.16),inset 0 1px 2px rgba(0,0,0,.12) !important;
-    }
-    html.dark button,
-    html.dark [role="button"],
-    html.dark body > div.max-w-7xl > main [onclick],
-    html.dark body > div.max-w-7xl > aside [onclick] {
-      box-shadow:0 2px 0 rgba(0,0,0,.62),0 5px 10px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.5) !important;
-      text-shadow:0 1px 1px rgba(0,0,0,.45);
-    }
-    html.dark button:hover,
-    html.dark [role="button"]:hover,
-    html.dark body > div.max-w-7xl > main [onclick]:hover,
-    html.dark body > div.max-w-7xl > aside [onclick]:hover {
-      box-shadow:0 3px 0 rgba(0,0,0,.7),0 7px 13px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(0,0,0,.55) !important;
-    }
-    button i,
-    [role="button"] i,
-    body > div.max-w-7xl > main [onclick] i,
-    body > div.max-w-7xl > aside [onclick] i {
-      filter:drop-shadow(0 1px 0 rgba(255,255,255,.72)) drop-shadow(0 2px 1px rgba(70,49,5,.28));
-      -webkit-text-stroke:.15px currentColor;
-    }
-    html.dark button i,
-    html.dark [role="button"] i,
-    html.dark body > div.max-w-7xl > main [onclick] i,
-    html.dark body > div.max-w-7xl > aside [onclick] i {
-      filter:drop-shadow(0 1px 1px rgba(0,0,0,.85)) drop-shadow(0 -1px 0 rgba(255,255,255,.12));
-    }
-    @media(max-width:1023px) {
-      body > div.max-w-7xl > aside:first-of-type,
-      body > div.max-w-7xl > aside:last-of-type {
-        top:0 !important;
-        margin-top:0 !important;
-        height:auto !important;
-      }
-    }
-
-
-    /* FINAL CORRECTION: one continuous black ceiling, including the Akış title row.
-       The main column itself must be transparent above the content line; otherwise
-       its opaque paper background hides the wrapper's black ceiling. */
-    body > div.max-w-7xl {
-      position:relative !important;
-      isolation:isolate !important;
-    }
+    /* The main header is an actual black plate, not transparent text on a white column. */
     body > div.max-w-7xl > main {
       background:transparent !important;
       background-image:none !important;
     }
-    html:not(.dark) body > div.max-w-7xl > main {
-      background:linear-gradient(to bottom,transparent 0,transparent 100px,#f3f0e7 100px) !important;
-    }
-    html.dark body > div.max-w-7xl > main {
-      background:linear-gradient(to bottom,transparent 0,transparent 100px,#191919 100px) !important;
-    }
     body > div.max-w-7xl > main > div:first-child {
-      background:transparent !important;
-      background-image:none !important;
+      width:calc(100% + 3rem) !important;
+      min-height:100px !important;
+      box-sizing:border-box !important;
+      margin:-1.5rem -1.5rem 1.15rem !important;
+      padding:24px 24px 17px !important;
+      display:flex !important;
+      align-items:center !important;
+      background:linear-gradient(180deg,#242424 0%,#080808 100%) !important;
+      color:#fff !important;
       border:0 !important;
-      box-shadow:none !important;
+      border-bottom:4px solid var(--bc-ceiling-edge) !important;
+      border-radius:0 !important;
+      box-shadow:0 5px 0 rgba(0,0,0,.24),0 10px 18px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.12) !important;
       position:relative !important;
       z-index:2 !important;
-      min-height:58px !important;
-      margin-bottom:1rem !important;
     }
     body > div.max-w-7xl > main > div:first-child #pageTitle {
       color:#fff !important;
       text-shadow:0 1px 2px #000,0 0 7px rgba(255,255,255,.12) !important;
     }
-    /* The desktop side columns move only two pixels farther down than before. */
+    body > div.max-w-7xl > main > div:first-child > div:last-child {
+      background:linear-gradient(180deg,#292929 0%,#090909 100%) !important;
+      color:#fff !important;
+      border:1px solid #b58b28 !important;
+      border-radius:6px !important;
+      box-shadow:0 2px 0 #050505,0 4px 8px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -2px 0 rgba(0,0,0,.35) !important;
+    }
+    body > div.max-w-7xl > main > div:first-child > div:last-child * {
+      color:#fff !important;
+      text-shadow:0 1px 2px #000 !important;
+    }
+
+    /* Preserve the sidebars' existing surfaces. Only the top strip is see-through
+       so the same black ceiling runs behind the logo and right rail. */
     body > div.max-w-7xl > aside:first-of-type,
     body > div.max-w-7xl > aside:last-of-type {
-      top:6px !important;
-      margin-top:6px !important;
-      height:calc(100vh - 6px) !important;
+      top:8px !important;
+      margin-top:8px !important;
+      height:calc(100vh - 8px) !important;
     }
+    html:not(.dark) body > div.max-w-7xl > aside:first-of-type {
+      background:linear-gradient(to bottom,transparent 0,transparent 100px,#fff 100px) !important;
+    }
+    html:not(.dark) body > div.max-w-7xl > aside:last-of-type {
+      background:linear-gradient(to bottom,transparent 0,transparent 100px,#f3f0e7 100px) !important;
+    }
+    html.dark body > div.max-w-7xl > aside:first-of-type,
+    html.dark body > div.max-w-7xl > aside:last-of-type {
+      background:linear-gradient(to bottom,transparent 0,transparent 100px,#202020 100px) !important;
+    }
+    body > div.max-w-7xl > aside:first-of-type > div:first-child,
+    body > div.max-w-7xl > aside:first-of-type > div:first-child > div:first-child,
+    body > div.max-w-7xl > aside:last-of-type > div:first-child {
+      background:transparent !important;
+      background-image:none !important;
+      box-shadow:none !important;
+    }
+    body > div.max-w-7xl > aside:first-of-type > div:first-child > div:first-child > span {
+      color:#fff !important;
+      text-shadow:0 1px 3px #000,0 0 6px rgba(255,255,255,.12) !important;
+    }
+    body > div.max-w-7xl > aside:first-of-type > div:first-child > div:first-child > span span {
+      color:#efc64b !important;
+    }
+
+    /* Neutralize Tailwind's blue-tinted navy utilities, including gray-900
+       (Tailwind's gray-900 is a blue charcoal, not a neutral black). */
+    html:not(.dark) [class*="bg-blue-"],
+    html:not(.dark) [class*="bg-indigo-"],
+    html:not(.dark) [class*="bg-slate-"] {
+      background-color:#fffdf7 !important;
+      background-image:none !important;
+    }
+    html.dark [class*="bg-blue-"],
+    html.dark [class*="bg-indigo-"],
+    html.dark [class*="bg-slate-"] {
+      background-color:#292929 !important;
+      background-image:linear-gradient(180deg,#303030 0%,#222 100%) !important;
+    }
+    html:not(.dark) [class~="bg-gray-900"] {
+      background-color:#252525 !important;
+      background-image:none !important;
+    }
+    html.dark [class~="dark:bg-gray-900"] {
+      background-color:#191919 !important;
+      background-image:none !important;
+    }
+    html.dark [class~="dark:bg-gray-800"],
+    html.dark [class~="dark:bg-gray-700"],
+    html.dark [class*="dark:bg-gray-800/"],
+    html.dark [class*="dark:bg-gray-700/"] {
+      background-color:#292929 !important;
+      background-image:linear-gradient(180deg,#303030 0%,#222 100%) !important;
+    }
+    html.dark body,
+    html.dark body > div.max-w-7xl,
+    html.dark body > div.max-w-7xl > main {
+      background-color:#191919 !important;
+      background-image:none !important;
+    }
+
+    /* Warm paper feed panels and neutral charcoal night panels. */
+    html:not(.dark) #contentTimeline,
+    html:not(.dark) #timeline,
+    html:not(.dark) #contentTimeline > div,
+    html:not(.dark) #contentTimeline .bg-white {
+      background-color:#fffdf7 !important;
+    }
+    html:not(.dark) #contentTimeline .post-card,
+    html:not(.dark) #contentTimeline .reply-card,
+    html:not(.dark) #contentTimeline > div,
+    html:not(.dark) #timeline > div {
+      background:linear-gradient(180deg,#fffefa 0%,#f5f1e5 100%) !important;
+      color:#282820 !important;
+      border-color:#d6c18a !important;
+      box-shadow:0 3px 7px rgba(46,35,10,.12),inset 0 1px 0 #fff !important;
+    }
+    html.dark .post-card,
+    html.dark .reply-card,
+    html.dark #contentTimeline > div,
+    html.dark #contentProfile .bg-gray-800,
+    html.dark #contentProfile .bg-white {
+      background:linear-gradient(180deg,#292929 0%,#1d1d1d 100%) !important;
+      color:#f4f0e5 !important;
+      border-color:#49443a !important;
+      box-shadow:0 3px 7px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.06) !important;
+    }
+    html:not(.dark) body > div.max-w-7xl > aside:last-of-type .bg-white,
+    html:not(.dark) #contentExplore > .bg-white,
+    html:not(.dark) #contentNewcomers > .bg-white {
+      background:linear-gradient(180deg,#fffefa 0%,#f4efdf 100%) !important;
+      border-color:#d8c58f !important;
+    }
+    html.dark body > div.max-w-7xl > aside:last-of-type .bg-white,
+    html.dark body > div.max-w-7xl > aside:last-of-type .bg-gray-800 {
+      background:linear-gradient(180deg,#292929 0%,#1d1d1d 100%) !important;
+      border-color:#49443a !important;
+    }
+
+    /* 2000s bevels without making every control look like a detached floating tile.
+       Idle controls stay integrated; hover/focus raises them; click presses them. */
+    body > div.max-w-7xl button:not(.menu-btn):not(.menu-btn-mobile),
+    body > div.max-w-7xl [role="button"] {
+      border-radius:5px !important;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.28) !important;
+      transition:box-shadow .14s ease,transform .14s ease,filter .14s ease !important;
+    }
+    body > div.max-w-7xl button:not(.menu-btn):not(.menu-btn-mobile):hover,
+    body > div.max-w-7xl [role="button"]:hover,
+    body > div.max-w-7xl button:not(.menu-btn):not(.menu-btn-mobile):focus-visible {
+      box-shadow:0 2px 0 rgba(74,55,14,.24),0 4px 8px rgba(22,18,8,.16),inset 0 1px 0 rgba(255,255,255,.72) !important;
+      filter:brightness(1.035);
+    }
+    body > div.max-w-7xl button:not(.menu-btn):not(.menu-btn-mobile):active,
+    body > div.max-w-7xl [role="button"]:active {
+      transform:translateY(1px);
+      box-shadow:inset 0 1px 3px rgba(0,0,0,.2) !important;
+    }
+    html.dark body > div.max-w-7xl button:not(.menu-btn):not(.menu-btn-mobile),
+    html.dark body > div.max-w-7xl [role="button"] {
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.1) !important;
+    }
+    html.dark body > div.max-w-7xl button:not(.menu-btn):not(.menu-btn-mobile):hover,
+    html.dark body > div.max-w-7xl [role="button"]:hover {
+      box-shadow:0 2px 0 rgba(0,0,0,.55),0 4px 8px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.16) !important;
+    }
+    body > div.max-w-7xl button i,
+    body > div.max-w-7xl [role="button"] i {
+      filter:none !important;
+      transition:filter .14s ease !important;
+    }
+    body > div.max-w-7xl button:hover i,
+    body > div.max-w-7xl [role="button"]:hover i {
+      filter:drop-shadow(0 1px 1px rgba(0,0,0,.3)) !important;
+    }
+
+    /* Navigation is flat when idle. Only the currently selected destination
+       gets the gold raised treatment. */
+    body > div.max-w-7xl .menu-btn,
+    body > div.max-w-7xl .menu-btn-mobile {
+      border:1px solid transparent !important;
+      border-radius:5px !important;
+      background:transparent !important;
+      box-shadow:none !important;
+      transform:none !important;
+      text-shadow:none !important;
+    }
+    html:not(.dark) body > div.max-w-7xl .menu-btn:not(.bg-yellow-400),
+    html:not(.dark) body > div.max-w-7xl .menu-btn-mobile:not(.bg-yellow-400) {
+      color:#4a4a40 !important;
+    }
+    html.dark body > div.max-w-7xl .menu-btn:not(.bg-yellow-400),
+    html.dark body > div.max-w-7xl .menu-btn-mobile:not(.bg-yellow-400) {
+      color:#e3e0d7 !important;
+    }
+    body > div.max-w-7xl .menu-btn:not(.bg-yellow-400):hover,
+    body > div.max-w-7xl .menu-btn-mobile:not(.bg-yellow-400):hover {
+      background:rgba(210,174,65,.12) !important;
+      border-color:rgba(190,151,43,.28) !important;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.35) !important;
+    }
+    body > div.max-w-7xl .menu-btn.bg-yellow-400,
+    body > div.max-w-7xl .menu-btn-mobile.bg-yellow-400 {
+      background:linear-gradient(180deg,#fff2ae 0%,#edcf5a 58%,#d3a72e 100%) !important;
+      color:#292516 !important;
+      border:1px solid #b9912b !important;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.82),inset 0 -2px 0 rgba(129,89,12,.18),0 2px 3px rgba(55,42,10,.14) !important;
+      text-shadow:0 1px 0 rgba(255,255,255,.35) !important;
+    }
+    html.dark body > div.max-w-7xl .menu-btn.bg-yellow-400,
+    html.dark body > div.max-w-7xl .menu-btn-mobile.bg-yellow-400 {
+      background:linear-gradient(180deg,#f5df83 0%,#d7b13e 58%,#a47b20 100%) !important;
+      color:#211b0a !important;
+      border-color:#9b7827 !important;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(73,48,5,.28),0 2px 4px rgba(0,0,0,.32) !important;
+    }
+
+    /* Keep the established silhouette avatar and its glossy yellow finish. */
+    .post-card .bg-amber-200,
+    .reply-card .bg-amber-200,
+    .bees-body .border-amber-300,
+    .newcomers-body .border-amber-300,
+    #userAvatarHeaderInitials,
+    #profileAvatarInitials {
+      background:linear-gradient(180deg,#fff6bd 0%,#f9df69 42%,#e7b52f 72%,#bd8517 100%) !important;
+      border:2px solid #c99a27 !important;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.92),inset 0 -2px 0 rgba(128,82,8,.2) !important;
+      overflow:hidden !important;
+    }
+    .post-card .bg-amber-200 svg,
+    .reply-card .bg-amber-200 svg,
+    #userAvatarHeaderInitials svg,
+    #profileAvatarInitials svg {
+      filter:drop-shadow(0 1px 0 rgba(255,255,255,.5)) !important;
+    }
+
+    /* Account and theme actions retain their distinct semantic colors. */
+    html.dark button[onclick="toggleDarkMode()"],
+    html.dark #accountSwitcherBtn,
+    html.dark #logoutBtn,
+    html.dark #mobileAccountSwitcherBtn,
+    html.dark #mobileDrawerLogoutBtn {
+      background:linear-gradient(180deg,#303030 0%,#1d1d1d 100%) !important;
+      color:#f7f3e8 !important;
+      border:1px solid #4c4638 !important;
+    }
+    html:not(.dark) button[onclick="toggleDarkMode()"],
+    html:not(.dark) #accountSwitcherBtn,
+    html:not(.dark) #logoutBtn,
+    html:not(.dark) #mobileAccountSwitcherBtn,
+    html:not(.dark) #mobileDrawerLogoutBtn {
+      background:linear-gradient(180deg,#fffefa 0%,#eee8d8 100%) !important;
+      color:#343126 !important;
+      border:1px solid #d7c89e !important;
+    }
+    html.dark #logoutBtn, html.dark #mobileDrawerLogoutBtn {
+      border-color:#78504a !important;
+      color:#ffd8d1 !important;
+    }
+
+    #contentProfile button,
+    #contentProfile [role="button"] {
+      border-radius:5px !important;
+    }
+    #contentProfile button i,
+    #contentProfile h3 i,
+    #contentProfile h4 i,
+    #contentProfile .fa-solid,
+    #contentProfile .fa-regular {
+      color:#c39420 !important;
+    }
+    html.dark #contentProfile button i,
+    html.dark #contentProfile h3 i,
+    html.dark #contentProfile h4 i,
+    html.dark #contentProfile .fa-solid,
+    html.dark #contentProfile .fa-regular {
+      color:#f0c54c !important;
+    }
+
     @media(max-width:1023px) {
+      body > div.max-w-7xl::before { height:82px; }
+      body > div.max-w-7xl > main > div:first-child {
+        width:calc(100% + 1.5rem) !important;
+        min-height:82px !important;
+        margin:-.75rem -.75rem 1rem !important;
+        padding:19px 16px 13px !important;
+      }
       body > div.max-w-7xl > aside:first-of-type,
       body > div.max-w-7xl > aside:last-of-type {
         top:0 !important;
         margin-top:0 !important;
         height:auto !important;
       }
-      body > div.max-w-7xl > main {
-        background:transparent !important;
-      }
-    }
-
-    /* Remove the leftover blue/navy utility surfaces in BOTH themes.
-       Keep the ceiling and brand blacks untouched. */
-    html:not(.dark) [class*="bg-blue-"],
-    html:not(.dark) [class*="bg-indigo-"],
-    html:not(.dark) [class*="bg-slate-"] {
-      background-color:#fffefa !important;
-      background-image:none !important;
-    }
-    html.dark [class*="bg-blue-"],
-    html.dark [class*="bg-indigo-"],
-    html.dark [class*="bg-slate-"] {
-      background-color:#242424 !important;
-      background-image:linear-gradient(180deg,#303030 0%,#1d1d1d 100%) !important;
-    }
-
-    /* Controls belong to the interface instead of all floating separately.
-       They lift only on hover/focus and press down when clicked. */
-    body > div.max-w-7xl > main button,
-    body > div.max-w-7xl > main [role="button"],
-    body > div.max-w-7xl > aside button,
-    body > div.max-w-7xl > aside [role="button"],
-    body > div.max-w-7xl > main [onclick],
-    body > div.max-w-7xl > aside [onclick] {
-      box-shadow:none !important;
-      text-shadow:none !important;
-      transition:box-shadow .14s ease,transform .14s ease,filter .14s ease !important;
-    }
-    body > div.max-w-7xl > main button:hover,
-    body > div.max-w-7xl > main [role="button"]:hover,
-    body > div.max-w-7xl > aside button:hover,
-    body > div.max-w-7xl > aside [role="button"]:hover,
-    body > div.max-w-7xl > main [onclick]:hover,
-    body > div.max-w-7xl > aside [onclick]:hover,
-    body > div.max-w-7xl > main button:focus-visible,
-    body > div.max-w-7xl > aside button:focus-visible {
-      box-shadow:0 2px 0 rgba(74,55,14,.3),0 5px 9px rgba(22,18,8,.2),inset 0 1px 0 rgba(255,255,255,.7) !important;
-      filter:brightness(1.035);
-    }
-    body > div.max-w-7xl > main button:active,
-    body > div.max-w-7xl > main [role="button"]:active,
-    body > div.max-w-7xl > aside button:active,
-    body > div.max-w-7xl > aside [role="button"]:active,
-    body > div.max-w-7xl > main [onclick]:active,
-    body > div.max-w-7xl > aside [onclick]:active {
-      transform:translateY(1px);
-      box-shadow:inset 0 1px 3px rgba(0,0,0,.2) !important;
-    }
-    html.dark body > div.max-w-7xl > main button:hover,
-    html.dark body > div.max-w-7xl > main [role="button"]:hover,
-    html.dark body > div.max-w-7xl > aside button:hover,
-    html.dark body > div.max-w-7xl > aside [role="button"]:hover,
-    html.dark body > div.max-w-7xl > main [onclick]:hover,
-    html.dark body > div.max-w-7xl > aside [onclick]:hover {
-      box-shadow:0 2px 0 rgba(0,0,0,.65),0 5px 10px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.18) !important;
-    }
-    body > div.max-w-7xl > main button i,
-    body > div.max-w-7xl > aside button i,
-    body > div.max-w-7xl > main [onclick] i,
-    body > div.max-w-7xl > aside [onclick] i {
-      filter:none !important;
-    }
-    body > div.max-w-7xl > main button:hover i,
-    body > div.max-w-7xl > aside button:hover i,
-    body > div.max-w-7xl > main [onclick]:hover i,
-    body > div.max-w-7xl > aside [onclick]:hover i {
-      filter:drop-shadow(0 1px 1px rgba(0,0,0,.28)) !important;
     }
 
 </style>
@@ -1565,13 +1272,13 @@
       </div>
 
       <nav class="space-y-2">
-        <button onclick="switchTab('timeline'); closeMobileDrawer();" class="menu-btn-mobile w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-sm bg-yellow-400 text-gray-900 shadow-sm"><i class="fa-solid fa-house text-lg"></i><span>Akış</span></button>
-        <button onclick="switchTab('profile'); closeMobileDrawer();" class="menu-btn-mobile w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-sm text-gray-700 dark:text-gray-200 hover:bg-yellow-100 dark:hover:bg-gray-700"><i class="fa-solid fa-user text-lg text-yellow-600"></i><span>Profilim</span></button>
-        <button onclick="switchTab('explore'); closeMobileDrawer();" class="menu-btn-mobile w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-sm text-gray-700 dark:text-gray-200 hover:bg-yellow-100 dark:hover:bg-gray-700"><i class="fa-solid fa-compass text-lg text-yellow-600"></i><span>Keşfet & Gündem</span></button>
+        <button onclick="switchTab('timeline'); closeMobileDrawer();" class="menu-btn-mobile w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-sm bg-yellow-400 text-gray-900 shadow-sm" id="mobileMenuTimeline"><i class="fa-solid fa-house text-lg"></i><span>Akış</span></button>
+        <button onclick="switchTab('profile'); closeMobileDrawer();" class="menu-btn-mobile w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-sm text-gray-700 dark:text-gray-200 hover:bg-yellow-100 dark:hover:bg-gray-700" id="mobileMenuProfile"><i class="fa-solid fa-user text-lg text-yellow-600"></i><span>Profilim</span></button>
+        <button onclick="switchTab('explore'); closeMobileDrawer();" class="menu-btn-mobile w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-sm text-gray-700 dark:text-gray-200 hover:bg-yellow-100 dark:hover:bg-gray-700" id="mobileMenuExplore"><i class="fa-solid fa-compass text-lg text-yellow-600"></i><span>Keşfet & Gündem</span></button>
 
-        <button onclick="switchTab('bookmarks'); closeMobileDrawer();" class="menu-btn-mobile w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-sm text-gray-700 dark:text-gray-200 hover:bg-yellow-100 dark:hover:bg-gray-700"><i class="fa-solid fa-bookmark text-lg text-yellow-600"></i><span>Kaydedilenler</span></button>
-        <button onclick="switchTab('notifications'); closeMobileDrawer();" class="menu-btn-mobile w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-sm text-gray-700 dark:text-gray-200 hover:bg-yellow-100 dark:hover:bg-gray-700"><i class="fa-solid fa-bell text-lg text-yellow-600"></i><span>Bildirimler</span></button>
-        <button onclick="switchTab('map'); closeMobileDrawer();" class="menu-btn-mobile w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-sm text-gray-700 dark:text-gray-200 hover:bg-yellow-100 dark:hover:bg-gray-700"><i class="fa-solid fa-map-location-dot text-lg text-yellow-600"></i><span>Kampüs Haritası</span></button>
+        <button onclick="switchTab('bookmarks'); closeMobileDrawer();" class="menu-btn-mobile w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-sm text-gray-700 dark:text-gray-200 hover:bg-yellow-100 dark:hover:bg-gray-700" id="mobileMenuBookmarks"><i class="fa-solid fa-bookmark text-lg text-yellow-600"></i><span>Kaydedilenler</span></button>
+        <button onclick="switchTab('notifications'); closeMobileDrawer();" class="menu-btn-mobile w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-sm text-gray-700 dark:text-gray-200 hover:bg-yellow-100 dark:hover:bg-gray-700" id="mobileMenuNotifications"><i class="fa-solid fa-bell text-lg text-yellow-600"></i><span>Bildirimler</span></button>
+        <button onclick="switchTab('map'); closeMobileDrawer();" class="menu-btn-mobile w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-sm text-gray-700 dark:text-gray-200 hover:bg-yellow-100 dark:hover:bg-gray-700" id="mobileMenuMap"><i class="fa-solid fa-map-location-dot text-lg text-yellow-600"></i><span>Kampüs Haritası</span></button>
       </nav>
     </div>
 
@@ -2902,11 +2609,14 @@
       if (tabName === 'bookmarks') loadBookmarks();
 
       const activeBtnId = 'menu' + tabName.charAt(0).toUpperCase() + tabName.slice(1);
+      const mobileActiveBtnId = 'mobileMenu' + tabName.charAt(0).toUpperCase() + tabName.slice(1);
       document.querySelectorAll('.menu-btn, .menu-btn-mobile').forEach(btn => {
-        if (btn.id === activeBtnId) {
-          btn.className = "menu-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-sm bg-yellow-400 text-gray-900 shadow-sm transition";
+        const isMobile = btn.id.startsWith('mobileMenu') || btn.classList.contains('menu-btn-mobile');
+        const baseClass = isMobile ? 'menu-btn-mobile' : 'menu-btn';
+        if (btn.id === activeBtnId || btn.id === mobileActiveBtnId) {
+          btn.className = baseClass + " w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-sm bg-yellow-400 text-gray-900 transition";
         } else {
-          btn.className = "menu-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-sm text-gray-700 dark:text-gray-200 hover:bg-yellow-100 dark:hover:bg-gray-700 transition";
+          btn.className = baseClass + " w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-sm text-gray-700 dark:text-gray-200 transition";
         }
       });
     }
