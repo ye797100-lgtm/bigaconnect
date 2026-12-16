@@ -575,167 +575,203 @@
     }
 
 
-    /* BIGACONNECT 2006: stronger, unmistakable retro-social visual layer. */
+    /* BIGACONNECT VISUAL SYSTEM — restrained retro character, consistent components. */
+    :root {
+      --bc-ink: #242620;
+      --bc-black: #20221f;
+      --bc-paper: #f2f1eb;
+      --bc-panel: #fffefa;
+      --bc-line: #dedbd0;
+      --bc-yellow: #e8bb36;
+      --bc-yellow-deep: #c99b20;
+      --bc-radius: 8px;
+    }
+
     html:not(.dark) body {
-      font-family: Verdana, Arial, sans-serif !important;
-      background: #dcd8cc !important;
-      background-image: repeating-linear-gradient(0deg,rgba(255,255,255,.12) 0,rgba(255,255,255,.12) 1px,transparent 1px,transparent 4px) !important;
-      color: #28271f !important;
+      font-family: Arial, Helvetica, sans-serif !important;
+      background: var(--bc-paper) !important;
+      color: var(--bc-ink) !important;
     }
     html:not(.dark) body > div.max-w-7xl {
-      background: #eeeae0 !important;
-      border-left: 1px solid #bdb6a5 !important;
-      border-right: 1px solid #bdb6a5 !important;
-      box-shadow: 0 0 0 1px rgba(255,255,255,.7), 0 4px 22px rgba(36,30,16,.22) !important;
+      background: var(--bc-paper) !important;
+      border-color: var(--bc-line) !important;
+      box-shadow: 0 5px 22px rgba(30,32,26,.09) !important;
     }
-    html:not(.dark) body > div.max-w-7xl > aside:first-of-type {
-      background: linear-gradient(180deg,#fffef9 0%,#f2eddf 100%) !important;
-      border-right: 1px solid #bdb49f !important;
-      box-shadow: 3px 0 8px rgba(48,39,17,.12) !important;
-    }
+    html:not(.dark) body > div.max-w-7xl > aside:first-of-type,
     html:not(.dark) body > div.max-w-7xl > aside:last-of-type {
-      background: linear-gradient(180deg,#f9f6eb 0%,#eae5d7 100%) !important;
-      border-left: 1px solid #bdb49f !important;
-      box-shadow: -2px 0 6px rgba(48,39,17,.07) !important;
+      background: #f8f7f1 !important;
+      border-color: var(--bc-line) !important;
+      box-shadow: none !important;
     }
     html:not(.dark) body > div.max-w-7xl > main {
-      background: #f3f0e7 !important;
-      border-color: #c8c0ae !important;
-    }
-    html:not(.dark) #pageTitle {
-      font-family: Arial, Verdana, sans-serif !important;
-      font-size: 21px !important;
-      font-weight: 900 !important;
-      color: #29271f !important;
-      text-shadow: 0 1px #fff, 0 2px 0 rgba(0,0,0,.08) !important;
-    }
-    html:not(.dark) body > div.max-w-7xl > main > div:first-child {
-      background: linear-gradient(180deg,#fffef9 0%,#eee9dc 100%) !important;
-      border: 1px solid #c9c0ac !important;
-      border-top: 3px solid #e0b52d !important;
-      padding: 10px 12px !important;
-      box-shadow: 0 2px 5px rgba(44,36,17,.13), 0 1px 0 #fff inset !important;
+      background: #f3f2ec !important;
+      border-color: var(--bc-line) !important;
     }
 
-    /* Content panels: visible borders, warm paper and layered drop shadows. */
-    html:not(.dark) .page-content > div.bg-white,
-    html:not(.dark) .page-content div.bg-white.rounded-2xl,
-    html:not(.dark) .page-content div.bg-white.rounded-xl {
-      background: linear-gradient(180deg,#fffefa 0%,#f6f2e7 100%) !important;
-      border: 1px solid #c7bea9 !important;
-      border-top: 2px solid #e2c45f !important;
-      border-radius: 5px !important;
-      box-shadow: 0 3px 7px rgba(44,36,17,.17), 0 1px 0 #fff inset, 0 -1px 0 rgba(126,103,48,.08) inset !important;
+    /* A few charcoal anchors carry the brand into daytime mode. */
+    html:not(.dark) body > div.max-w-7xl > aside:first-of-type > div:first-child > div:first-child,
+    html:not(.dark) #mobileDrawer > div:first-child > div:first-child {
+      padding: 10px 11px !important;
+      margin: -2px -2px 20px !important;
+      background: var(--bc-black) !important;
+      border: 1px solid #393c34 !important;
+      border-radius: 7px !important;
+      box-shadow: 0 2px 5px rgba(0,0,0,.12) !important;
     }
-    html:not(.dark) .page-content .rounded-2xl,
-    html:not(.dark) .page-content .rounded-xl {
-      border-radius: 5px !important;
+    html:not(.dark) body > div.max-w-7xl > aside:first-of-type > div:first-child > div:first-child span,
+    html:not(.dark) #mobileDrawer > div:first-child > div:first-child span {
+      color: #fff !important;
+    }
+    html:not(.dark) body > div.max-w-7xl > aside:first-of-type > div:first-child > div:first-child span span,
+    html:not(.dark) #mobileDrawer > div:first-child > div:first-child span span {
+      color: #f2c94c !important;
+    }
+    html:not(.dark) main > div:first-child {
+      margin-bottom: 18px !important;
+      padding: 11px 13px !important;
+      background: var(--bc-black) !important;
+      border: 1px solid #393c34 !important;
+      border-bottom: 3px solid var(--bc-yellow) !important;
+      border-radius: 7px !important;
+      box-shadow: 0 2px 5px rgba(0,0,0,.12) !important;
+    }
+    html:not(.dark) #pageTitle { color: #fff !important; text-shadow: none !important; }
+    html:not(.dark) main > div:first-child button { border-color: #55584d !important; }
+
+    /* Navigation: one strong active state, quiet inactive states. */
+    html:not(.dark) .menu-btn {
+      color: #41443b !important;
+      border: 1px solid transparent !important;
+      border-radius: 6px !important;
+      text-shadow: none !important;
+      box-shadow: none !important;
+    }
+    html:not(.dark) .menu-btn:hover {
+      background: #ece9df !important;
+      border-color: #ded9ca !important;
+    }
+    html:not(.dark) .menu-btn.bg-yellow-400 {
+      background: var(--bc-black) !important;
+      color: #fff !important;
+      border: 1px solid #393c34 !important;
+      box-shadow: inset 3px 0 0 var(--bc-yellow) !important;
+    }
+    html:not(.dark) .menu-btn.bg-yellow-400 i { color: var(--bc-yellow) !important; }
+    html:not(.dark) .menu-btn-mobile {
+      border-radius: 6px !important;
+    }
+    html:not(.dark) .menu-btn-mobile.bg-yellow-400 {
+      background: var(--bc-black) !important;
+      color: #fff !important;
+      border: 1px solid #393c34 !important;
+      box-shadow: inset 3px 0 0 var(--bc-yellow) !important;
+    }
+
+    /* Shared card language: subtle edge, modest depth, no decorative gold stripe on every box. */
+    html:not(.dark) .page-content .bg-white,
+    html:not(.dark) #profileLoggedInView .bg-white,
+    html:not(.dark) aside .bg-white {
+      background: var(--bc-panel) !important;
+      border-color: var(--bc-line) !important;
+      border-radius: var(--bc-radius) !important;
+      box-shadow: 0 1px 3px rgba(30,32,26,.055) !important;
     }
     html:not(.dark) .page-content .border-yellow-200,
-    html:not(.dark) .page-content .border-yellow-300 {
-      border-color: #cfc29e !important;
+    html:not(.dark) .page-content .border-yellow-300,
+    html:not(.dark) aside.border-yellow-200 {
+      border-color: var(--bc-line) !important;
     }
+    html:not(.dark) .page-content .shadow,
+    html:not(.dark) .page-content .shadow-sm,
+    html:not(.dark) .page-content .shadow-md {
+      box-shadow: 0 1px 3px rgba(30,32,26,.055) !important;
+    }
+    html:not(.dark) .page-content h3,
+    html:not(.dark) .page-content h4 { color: #292c25; }
 
-    /* 2000s glossy / beveled buttons, including the common utility controls. */
+    /* Buttons retain a slight early-web bevel, not the full glossy treatment. */
     html:not(.dark) button.bg-yellow-400,
     html:not(.dark) button.bg-yellow-500,
     html:not(.dark) button[class*="bg-yellow-400"],
     html:not(.dark) button[class*="bg-yellow-500"] {
-      background: linear-gradient(180deg,#fff8cf 0%,#f9e58c 22%,#edc94d 53%,#d7a51d 100%) !important;
-      color: #30270e !important;
-      border: 1px solid #b88b17 !important;
-      border-radius: 5px !important;
-      box-shadow: 0 2px 4px rgba(65,48,8,.28), 0 1px 0 rgba(255,255,255,.95) inset, 0 -2px 0 rgba(132,91,7,.13) inset !important;
-      text-shadow: 0 1px rgba(255,255,255,.7) !important;
+      background: linear-gradient(180deg,#f8df83 0%,#e9bd42 100%) !important;
+      color: #292516 !important;
+      border: 1px solid #c49a2d !important;
+      border-radius: 6px !important;
+      box-shadow: 0 1px 2px rgba(50,40,12,.12), inset 0 1px 0 rgba(255,255,255,.65) !important;
+      text-shadow: none !important;
     }
     html:not(.dark) button.bg-yellow-400:hover,
     html:not(.dark) button.bg-yellow-500:hover,
     html:not(.dark) button[class*="bg-yellow-400"]:hover,
     html:not(.dark) button[class*="bg-yellow-500"]:hover {
-      background: linear-gradient(180deg,#fffce2 0%,#ffed9e 25%,#f4d45f 60%,#e5b32c 100%) !important;
-      box-shadow: 0 3px 6px rgba(65,48,8,.3), 0 1px 0 #fff inset !important;
-      filter: saturate(1.08) !important;
-    }
-    html:not(.dark) button:active {
-      transform: translateY(1px);
-      box-shadow: 0 1px 2px rgba(65,48,8,.25) inset !important;
-    }
-
-    /* Navigation becomes compact, squared and tab-like. */
-    html:not(.dark) .menu-btn {
-      border: 1px solid transparent !important;
-      border-radius: 4px !important;
-      color: #454133 !important;
-      text-shadow: 0 1px #fff !important;
-    }
-    html:not(.dark) .menu-btn:hover {
-      background: linear-gradient(180deg,#fffef8 0%,#e9e2d1 100%) !important;
-      border-color: #c9bea5 !important;
-      box-shadow: 0 2px 4px rgba(44,36,17,.13), 0 1px 0 #fff inset !important;
-    }
-    html:not(.dark) .menu-btn.bg-yellow-400 {
-      background: linear-gradient(180deg,#fff3b1 0%,#f2d45c 55%,#dcae2a 100%) !important;
-      border: 1px solid #b9912b !important;
-      box-shadow: inset 4px 0 0 #987116, 0 2px 4px rgba(44,36,17,.16), 0 1px 0 #fff inset !important;
+      background: linear-gradient(180deg,#fbe69b 0%,#efca5b 100%) !important;
     }
     html:not(.dark) input,
     html:not(.dark) select,
     html:not(.dark) textarea {
       background: #fffefa !important;
-      border: 1px solid #bdb49f !important;
-      border-radius: 4px !important;
-      box-shadow: 0 2px 3px rgba(44,36,17,.11) inset, 0 1px 0 #fff !important;
+      border: 1px solid #d8d5ca !important;
+      border-radius: 6px !important;
+      box-shadow: inset 0 1px 2px rgba(30,32,26,.045) !important;
     }
     html:not(.dark) input:focus,
     html:not(.dark) select:focus,
     html:not(.dark) textarea:focus {
-      border-color: #c59a27 !important;
-      outline: 2px solid rgba(218,173,42,.3) !important;
+      border-color: #c69b2b !important;
+      outline: 2px solid rgba(214,174,56,.18) !important;
     }
 
-    /* Dark theme gets a real matching treatment too, not an accidental omission. */
+    /* Dark mode keeps the charcoal identity, with the same restrained surfaces. */
     html.dark body {
-      font-family: Verdana, Arial, sans-serif !important;
-      background: #171812 !important;
+      font-family: Arial, Helvetica, sans-serif !important;
+      background: #171916 !important;
     }
     html.dark body > div.max-w-7xl {
-      background: #22231d !important;
-      box-shadow: 0 0 24px rgba(0,0,0,.45) !important;
+      background: #20231f !important;
+      box-shadow: 0 5px 22px rgba(0,0,0,.22) !important;
     }
     html.dark body > div.max-w-7xl > aside:first-of-type,
     html.dark body > div.max-w-7xl > aside:last-of-type {
-      background: linear-gradient(180deg,#292a22 0%,#1e201a 100%) !important;
-      border-color: #55503a !important;
-      box-shadow: 2px 0 8px rgba(0,0,0,.3) !important;
+      background: #22251f !important;
+      border-color: #3c4037 !important;
+      box-shadow: none !important;
     }
-    html.dark body > div.max-w-7xl > main {
-      background: #25261f !important;
+    html.dark body > div.max-w-7xl > main { background: #1d201c !important; }
+    html.dark main > div:first-child {
+      background: #242720 !important;
+      border-color: #3c4037 !important;
+      border-bottom: 3px solid #b99431 !important;
+      border-radius: 7px !important;
     }
     html.dark .page-content div.bg-gray-800,
     html.dark .page-content div.bg-white {
-      border: 1px solid #5b5439 !important;
-      border-top: 2px solid #9d812d !important;
-      border-radius: 5px !important;
-      box-shadow: 0 3px 8px rgba(0,0,0,.3), 0 1px 0 rgba(255,255,255,.06) inset !important;
+      border-color: #41463b !important;
+      border-radius: var(--bc-radius) !important;
+      box-shadow: 0 1px 3px rgba(0,0,0,.16) !important;
+    }
+    html.dark .menu-btn.bg-yellow-400 {
+      background: #34372c !important;
+      border: 1px solid #56513a !important;
+      box-shadow: inset 3px 0 0 #d5ad3b !important;
+    }
+    html.dark input, html.dark select, html.dark textarea {
+      border-radius: 6px !important;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,.18) !important;
     }
     html.dark button.bg-yellow-400,
     html.dark button.bg-yellow-500 {
-      background: linear-gradient(180deg,#f9e58c 0%,#d7ad37 55%,#9f7619 100%) !important;
-      color: #241d0b !important;
-      border: 1px solid #98751d !important;
-      border-radius: 5px !important;
-      box-shadow: 0 2px 5px rgba(0,0,0,.38), 0 1px 0 rgba(255,255,255,.38) inset !important;
+      background: linear-gradient(180deg,#e9c75f 0%,#bd922a 100%) !important;
+      color: #211d11 !important;
+      border: 1px solid #9c7927 !important;
+      border-radius: 6px !important;
+      box-shadow: 0 1px 2px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.22) !important;
     }
-    html.dark .menu-btn { border-radius: 4px !important; }
-    html.dark input, html.dark select, html.dark textarea {
-      border-radius: 4px !important;
-      box-shadow: 0 2px 3px rgba(0,0,0,.25) inset !important;
-    }
-    @media(max-width:1023px) {
-      html:not(.dark) body > div.max-w-7xl {
-        border: 0 !important;
-        box-shadow: none !important;
-      }
+
+    /* Preserve circular avatars and avoid forcing every component into the same shape. */
+    .rounded-full, img.rounded-full, [class*="avatar"] img { border-radius: 9999px !important; }
+    @media (max-width: 1023px) {
+      html:not(.dark) body > div.max-w-7xl { box-shadow: none !important; }
     }
 
   </style>
