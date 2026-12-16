@@ -1210,22 +1210,43 @@
 
 
     
-    /* FINAL CEILING: one continuous black surface across the full center column. */
-    body > div.max-w-7xl::before {
+    /* FINAL CEILING FIX: paint the ceiling on the center column itself. */
+    body > div.max-w-7xl > main {
+      position:relative !important;
+      isolation:isolate !important;
+    }
+    body > div.max-w-7xl > main::before {
       content:"" !important;
-      display:block !important;
       position:absolute !important;
       z-index:0 !important;
       pointer-events:none !important;
       top:0 !important;
-      left:16rem !important;
-      right:20rem !important;
-      width:auto !important;
+      left:0 !important;
+      right:0 !important;
       height:100px !important;
-      transform:none !important;
       background:linear-gradient(180deg,#252525 0%,#080808 100%) !important;
       border-bottom:4px solid #e0b52d !important;
       box-shadow:0 5px 0 rgba(0,0,0,.24),0 11px 18px rgba(0,0,0,.22) !important;
+    }
+    body > div.max-w-7xl > main > div:first-child {
+      position:relative !important;
+      z-index:1 !important;
+      background:transparent !important;
+      background-image:none !important;
+      border:0 !important;
+      border-bottom:0 !important;
+      box-shadow:none !important;
+      color:#fff !important;
+      width:calc(100% + 3rem) !important;
+      margin:-1.5rem -1.5rem 1.25rem !important;
+      min-height:88px !important;
+      box-sizing:border-box !important;
+      padding:24px 24px 17px !important;
+      border-radius:0 !important;
+    }
+    body > div.max-w-7xl > main > div:first-child #pageTitle {
+      color:#fff !important;
+      text-shadow:0 1px 2px #000,0 0 7px rgba(255,255,255,.12) !important;
     }
     html:not(.dark) body > div.max-w-7xl > aside:first-of-type,
     html:not(.dark) body > div.max-w-7xl > aside:first-of-type > div:first-child {
@@ -1234,36 +1255,6 @@
       border-color:#eee4c8 !important;
       box-shadow:none !important;
     }
-    html:not(.dark) body > div.max-w-7xl > aside:first-of-type > div:first-child > div:first-child > span {
-      color:#fff !important;
-      text-shadow:0 1px 2px rgba(0,0,0,.35) !important;
-    }
-    html:not(.dark) body > div.max-w-7xl > aside:first-of-type > div:first-child > div:first-child > span > span {
-      color:#e0b52d !important;
-      text-shadow:none !important;
-    }
-    html:not(.dark) body > div.max-w-7xl > main > div:first-child,
-    html.dark body > div.max-w-7xl > main > div:first-child {
-      background:linear-gradient(180deg,#252525 0%,#080808 100%) !important;
-      background-image:linear-gradient(180deg,#252525 0%,#080808 100%) !important;
-      color:#fff !important;
-      width:calc(100% + 3rem) !important;
-      margin:-1.5rem -1.5rem 1.25rem !important;
-      min-height:88px !important;
-      box-sizing:border-box !important;
-      padding:24px 24px 17px !important;
-      border:0 !important;
-      border-bottom:4px solid #e0b52d !important;
-      border-radius:0 !important;
-      box-shadow:0 5px 0 rgba(0,0,0,.24),0 11px 18px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.12) !important;
-      position:relative !important;
-      z-index:3 !important;
-    }
-    html:not(.dark) body > div.max-w-7xl > main > div:first-child #pageTitle,
-    html.dark body > div.max-w-7xl > main > div:first-child #pageTitle {
-      color:#fff !important;
-      text-shadow:0 1px 2px #000,0 0 7px rgba(255,255,255,.12) !important;
-    }
     body > div.max-w-7xl > aside:last-of-type {
       padding-top:7rem !important;
     }
@@ -1271,21 +1262,16 @@
       background:#fff !important;
     }
     @media(max-width:1023px) {
-      body > div.max-w-7xl::before {
-        left:0 !important;
-        right:0 !important;
-        width:100% !important;
+      body > div.max-w-7xl > main::before {
         height:82px !important;
       }
-      html:not(.dark) body > div.max-w-7xl > main > div:first-child,
-      html.dark body > div.max-w-7xl > main > div:first-child {
+      body > div.max-w-7xl > main > div:first-child {
         width:calc(100% + 1.5rem) !important;
         margin:-.75rem -.75rem 1rem !important;
         min-height:72px !important;
         padding:19px 16px 13px !important;
       }
     }
-
 </style>
 </head>
 <body class="bg-yellow-50/30 dark:bg-gray-900 text-gray-800 dark:text-gray-100 font-sans min-h-screen transition-colors duration-200">
