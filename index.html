@@ -1058,6 +1058,130 @@
       box-shadow:0 2px 0 rgba(0,0,0,.4),0 4px 7px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(80,50,4,.25) !important;
     }
 
+  
+    /* DEFINITIVE DAY HEADER: the desktop left sidebar stays paper-white.
+       Only the center column gets the full-width black ceiling, ending at the gold rule. */
+    html:not(.dark) body > div.max-w-7xl > aside:first-of-type,
+    html:not(.dark) body > div.max-w-7xl > aside:first-of-type > div,
+    html:not(.dark) body > div.max-w-7xl > aside:first-of-type > div:first-child,
+    html:not(.dark) body > div.max-w-7xl > aside:first-of-type > div:first-child > div:first-child {
+      background:#fff !important;
+      color:#29271f !important;
+      border-color:#eee4c8 !important;
+      box-shadow:none !important;
+    }
+    html:not(.dark) body > div.max-w-7xl > main > div:first-child {
+      background:linear-gradient(180deg,#252525 0%,#080808 100%) !important;
+      color:#fff !important;
+      width:calc(100% + 3rem) !important;
+      margin:-1.5rem -1.5rem 1.25rem !important;
+      min-height:88px !important;
+      box-sizing:border-box !important;
+      padding:24px 24px 17px !important;
+      border:0 !important;
+      border-bottom:4px solid #e0b52d !important;
+      border-radius:0 !important;
+      box-shadow:0 5px 0 rgba(0,0,0,.24),0 11px 18px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.12) !important;
+      position:relative !important;
+      z-index:3 !important;
+    }
+    html:not(.dark) body > div.max-w-7xl > main > div:first-child #pageTitle {
+      color:#fff !important;
+      text-shadow:0 1px 2px #000,0 0 7px rgba(255,255,255,.12) !important;
+    }
+    html:not(.dark) body > div.max-w-7xl > main {
+      background:#f3f0e7 !important;
+    }
+    @media(max-width:1023px) {
+      html:not(.dark) body > div.max-w-7xl > main > div:first-child {
+        width:calc(100% + 1.5rem) !important;
+        margin:-.75rem -.75rem 1rem !important;
+        min-height:72px !important;
+        padding:19px 16px 13px !important;
+      }
+    }
+
+    /* No navy/blue translucent UI surfaces anywhere in either theme. */
+    html:not(.dark) [class*="bg-blue-"],
+    html:not(.dark) [class*="bg-indigo-"],
+    html:not(.dark) [class*="bg-slate-"],
+    html:not(.dark) [class*="bg-gray-700/"],
+    html:not(.dark) [class*="bg-gray-800/"] {
+      background-color:#fffdf7 !important;
+    }
+    html.dark [class*="bg-blue-"],
+    html.dark [class*="bg-indigo-"],
+    html.dark [class*="bg-slate-"],
+    html.dark [class*="bg-gray-700/"],
+    html.dark [class*="bg-gray-800/"] {
+      background-color:#242424 !important;
+      background-image:linear-gradient(180deg,#303030 0%,#1d1d1d 100%) !important;
+    }
+    html.dark body,
+    html.dark body > div.max-w-7xl,
+    html.dark body > div.max-w-7xl > main,
+    html.dark body > div.max-w-7xl > aside,
+    html.dark #mobileDrawer {
+      background-color:#191919 !important;
+      background-image:none !important;
+    }
+    html.dark body > div.max-w-7xl > aside:first-of-type {
+      background:linear-gradient(180deg,#242424 0%,#171717 100%) !important;
+    }
+    html.dark .post-card, html.dark .reply-card,
+    html.dark #contentProfile .bg-gray-800,
+    html.dark #contentProfile .bg-white {
+      background:linear-gradient(180deg,#2b2b2b 0%,#1b1b1b 100%) !important;
+      border-color:#514936 !important;
+      box-shadow:0 4px 0 rgba(0,0,0,.28),0 8px 14px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.08) !important;
+    }
+
+    /* 2000s-style profile chrome: raised controls, warm metallic icons and crisp edges. */
+    #contentProfile button,
+    #contentProfile [role="button"] {
+      border-radius:5px !important;
+      box-shadow:0 2px 0 rgba(107,79,18,.18),0 4px 7px rgba(35,28,12,.14),inset 0 1px 0 rgba(255,255,255,.85) !important;
+    }
+    #contentProfile button i,
+    #contentProfile h3 i,
+    #contentProfile h4 i,
+    #contentProfile .fa-solid,
+    #contentProfile .fa-regular {
+      color:#c39420 !important;
+      filter:drop-shadow(0 1px 0 rgba(255,255,255,.72)) drop-shadow(0 1px 1px rgba(89,61,7,.25)) !important;
+      text-shadow:0 1px 0 rgba(255,255,255,.55) !important;
+    }
+    html.dark #contentProfile button i,
+    html.dark #contentProfile h3 i,
+    html.dark #contentProfile h4 i,
+    html.dark #contentProfile .fa-solid,
+    html.dark #contentProfile .fa-regular {
+      color:#f0c54c !important;
+      filter:drop-shadow(0 1px 1px rgba(0,0,0,.85)) !important;
+      text-shadow:0 1px 1px #000 !important;
+    }
+    #contentProfile .bg-yellow-100,
+    #contentProfile .bg-yellow-50,
+    #contentProfile .bg-gray-100 {
+      border:1px solid #d8c58f !important;
+      box-shadow:0 2px 0 rgba(126,94,24,.12),0 4px 7px rgba(46,35,10,.13),inset 0 1px 0 rgba(255,255,255,.95) !important;
+    }
+    html.dark #contentProfile .bg-yellow-100,
+    html.dark #contentProfile .bg-yellow-50,
+    html.dark #contentProfile .bg-gray-100 {
+      background:linear-gradient(180deg,#343434 0%,#222 100%) !important;
+      border-color:#5c4b25 !important;
+      box-shadow:0 2px 0 rgba(0,0,0,.3),0 4px 7px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.08) !important;
+    }
+    #contentProfile .border-b,
+    #contentProfile .border-t {
+      border-color:#d6c38d !important;
+    }
+    html.dark #contentProfile .border-b,
+    html.dark #contentProfile .border-t {
+      border-color:#514936 !important;
+    }
+
   </style>
 </head>
 <body class="bg-yellow-50/30 dark:bg-gray-900 text-gray-800 dark:text-gray-100 font-sans min-h-screen transition-colors duration-200">
