@@ -933,7 +933,134 @@
         padding:13px 16px !important;
       }
     }
-\n  </style>
+\n  
+    
+    /* FINAL CORRECTION: preserve the left sidebar; style the feed, control tiles and avatar in place. */
+    /* Day mode: the left navigation column is intentionally left untouched. */
+    html:not(.dark) body > div.max-w-7xl > main > div:first-child {
+      background:linear-gradient(180deg,#292929 0%,#090909 100%) !important;
+      border:0 !important;
+      border-bottom:4px solid #e1b52e !important;
+      border-radius:0 !important;
+      box-shadow:0 5px 0 rgba(0,0,0,.28),0 10px 18px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.13) !important;
+      position:relative !important;
+      z-index:2 !important;
+    }
+    /* Never turn the desktop left sidebar black in day mode. */
+    html:not(.dark) body > div.max-w-7xl > aside:first-of-type {
+      background:#fbfaf5 !important;
+      color:#252a23 !important;
+    }
+
+    /* Feed cards: remove any inherited navy/transparent treatment in both themes. */
+    html:not(.dark) #contentTimeline .post-card,
+    html:not(.dark) #contentTimeline .reply-card,
+    html:not(.dark) #contentTimeline > div {
+      background:linear-gradient(180deg,#fffefa 0%,#f5f1e5 100%) !important;
+      color:#282820 !important;
+      border:1px solid #d6c18a !important;
+      box-shadow:0 4px 0 rgba(126,94,24,.12),0 7px 14px rgba(46,35,10,.18),inset 0 1px 0 #fff !important;
+    }
+    html.dark #contentTimeline .post-card,
+    html.dark #contentTimeline .reply-card,
+    html.dark #contentTimeline > div {
+      background:linear-gradient(180deg,#292929 0%,#191919 100%) !important;
+      color:#f4f0e5 !important;
+      border:1px solid #4b4536 !important;
+      box-shadow:0 4px 0 rgba(0,0,0,.32),0 7px 14px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.08) !important;
+    }
+
+    /* Weekly bees, newcomers and right-side content: solid surfaces, not navy glass. */
+    html.dark body > div.max-w-7xl > aside:last-of-type,
+    html.dark body > div.max-w-7xl > aside:last-of-type > div,
+    html.dark body > div.max-w-7xl > aside:last-of-type .bg-white,
+    html.dark body > div.max-w-7xl > aside:last-of-type .bg-gray-800 {
+      background:linear-gradient(180deg,#292929 0%,#191919 100%) !important;
+      border-color:#4b4536 !important;
+      box-shadow:0 4px 0 rgba(0,0,0,.28),0 7px 14px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.08) !important;
+    }
+    html:not(.dark) body > div.max-w-7xl > aside:last-of-type .bg-white,
+    html:not(.dark) #contentExplore > .bg-white,
+    html:not(.dark) #contentNewcomers > .bg-white {
+      background:linear-gradient(180deg,#fffefa 0%,#f4efdf 100%) !important;
+      border-color:#d8c58f !important;
+      box-shadow:0 4px 0 rgba(126,94,24,.12),0 7px 14px rgba(46,35,10,.17),inset 0 1px 0 #fff !important;
+    }
+    html.dark body > div.max-w-7xl > aside:last-of-type .bees-body button,
+    html.dark body > div.max-w-7xl > aside:last-of-type .newcomers-body button {
+      background:linear-gradient(180deg,#303030 0%,#202020 100%) !important;
+      border:1px solid #4a4435 !important;
+      box-shadow:0 2px 4px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.08) !important;
+    }
+    html:not(.dark) body > div.max-w-7xl > aside:last-of-type .bees-body button,
+    html:not(.dark) body > div.max-w-7xl > aside:last-of-type .newcomers-body button {
+      background:linear-gradient(180deg,#fff 0%,#f4efdF 100%) !important;
+      border:1px solid #dfd1a9 !important;
+      box-shadow:0 2px 4px rgba(64,48,14,.14),inset 0 1px 0 #fff !important;
+    }
+
+    /* Theme, accounts and logout controls: black raised buttons at night, white raised buttons by day. */
+    html.dark #themeText,
+    html.dark button[onclick="toggleDarkMode()"],
+    html.dark #accountSwitcherBtn,
+    html.dark #logoutBtn,
+    html.dark #mobileAccountSwitcherBtn,
+    html.dark #mobileDrawerLogoutBtn,
+    html.dark #mobileDrawer button[onclick="toggleDarkMode()"] {
+      background:linear-gradient(180deg,#303030 0%,#181818 100%) !important;
+      color:#f7f3e8 !important;
+      border:1px solid #4c4638 !important;
+      box-shadow:0 3px 0 #090909,0 5px 9px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.12) !important;
+      text-shadow:0 1px 1px #000 !important;
+    }
+    html:not(.dark) #themeText,
+    html:not(.dark) button[onclick="toggleDarkMode()"],
+    html:not(.dark) #accountSwitcherBtn,
+    html:not(.dark) #logoutBtn,
+    html:not(.dark) #mobileAccountSwitcherBtn,
+    html:not(.dark) #mobileDrawerLogoutBtn,
+    html:not(.dark) #mobileDrawer button[onclick="toggleDarkMode()"] {
+      background:linear-gradient(180deg,#fffefa 0%,#eee8d8 100%) !important;
+      color:#343126 !important;
+      border:1px solid #d7c89e !important;
+      box-shadow:0 3px 0 rgba(117,91,31,.16),0 5px 9px rgba(50,40,15,.14),inset 0 1px 0 #fff !important;
+    }
+    html.dark #accountSwitcherBtn, html.dark #mobileAccountSwitcherBtn,
+    html:not(.dark) #accountSwitcherBtn, html:not(.dark) #mobileAccountSwitcherBtn {
+      border-color:#c9a63d !important;
+    }
+    html.dark #logoutBtn, html.dark #mobileDrawerLogoutBtn {
+      border-color:#78504a !important;
+      color:#ffd8d1 !important;
+    }
+
+    /* Keep the original plain person silhouette. Only give its yellow field a filled,
+       glossy early-web gradient and a small raised edge; no bee or replacement mascot. */
+    .post-card .bg-amber-200,
+    .reply-card .bg-amber-200,
+    .bees-body .border-amber-300,
+    .newcomers-body .border-amber-300,
+    #userAvatarHeaderInitials,
+    #profileAvatarInitials {
+      background:linear-gradient(180deg,#fff6bd 0%,#f9df69 42%,#e7b52f 72%,#bd8517 100%) !important;
+      border:2px solid #c99a27 !important;
+      box-shadow:0 2px 0 rgba(111,75,7,.3),0 4px 7px rgba(49,34,5,.2),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 0 rgba(128,82,8,.22) !important;
+      overflow:hidden !important;
+    }
+    .post-card .bg-amber-200 svg,
+    .reply-card .bg-amber-200 svg,
+    #userAvatarHeaderInitials svg,
+    #profileAvatarInitials svg {
+      filter:drop-shadow(0 1px 0 rgba(255,255,255,.5)) drop-shadow(0 1px 1px rgba(83,55,4,.2)) !important;
+    }
+    html.dark .post-card .bg-amber-800\/80,
+    html.dark .reply-card .bg-amber-800\/80 {
+      background:linear-gradient(180deg,#f9df69 0%,#e7b52f 55%,#bd8517 100%) !important;
+      border:2px solid #98701e !important;
+      box-shadow:0 2px 0 rgba(0,0,0,.4),0 4px 7px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(80,50,4,.25) !important;
+    }
+
+  </style>
 </head>
 <body class="bg-yellow-50/30 dark:bg-gray-900 text-gray-800 dark:text-gray-100 font-sans min-h-screen transition-colors duration-200">
   <div id="memorialRibbonDesktop" aria-hidden="true">
@@ -2002,7 +2129,7 @@
       }
     }
 
-    const defaultYellowAvatarSVG = `<svg viewBox="0 0 100 100" class="w-full h-full fill-amber-500 dark:fill-amber-400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Varsayılan profil fotoğrafı"><circle cx="50" cy="38" r="22"/><path d="M15 88 C15 65, 35 60, 50 60 C65 60, 85 65, 85 88 Z"/></svg>`;
+    const defaultYellowAvatarSVG = `<svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Varsayılan profil fotoğrafı"><defs><linearGradient id="defaultAvatarPerson" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9b6c12"/><stop offset="1" stop-color="#65430b"/></linearGradient></defs><circle cx="50" cy="38" r="22" fill="url(#defaultAvatarPerson)"/><path d="M15 88 C15 65, 35 60, 50 60 C65 60, 85 65, 85 88 Z" fill="url(#defaultAvatarPerson)"/></svg>`;
 
     function updateAvatarUI(avatarUrl) {
       const headerImg = document.getElementById('userAvatarHeaderImg');
