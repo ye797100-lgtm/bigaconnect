@@ -1279,6 +1279,109 @@
       }
     }
 
+
+
+    /* Match the full black ceiling across both themes: brand, page title and profile chip. */
+    body > div.max-w-7xl > aside:first-of-type,
+    body > div.max-w-7xl > aside:last-of-type {
+      top:4px !important;
+      margin-top:4px !important;
+      height:calc(100vh - 4px) !important;
+    }
+    html:not(.dark) body > div.max-w-7xl > aside:first-of-type {
+      background:linear-gradient(to bottom,transparent 0,transparent 100px,#fff 100px) !important;
+    }
+    html.dark body > div.max-w-7xl > aside:first-of-type {
+      background:linear-gradient(to bottom,transparent 0,transparent 100px,#191919 100px) !important;
+    }
+    html:not(.dark) body > div.max-w-7xl > aside:last-of-type {
+      background:linear-gradient(to bottom,transparent 0,transparent 100px,#f3f0e7 100px) !important;
+    }
+    html.dark body > div.max-w-7xl > aside:last-of-type {
+      background:linear-gradient(to bottom,transparent 0,transparent 100px,#191919 100px) !important;
+    }
+    body > div.max-w-7xl > aside:first-of-type > div:first-child,
+    body > div.max-w-7xl > aside:first-of-type > div:first-child > div:first-child,
+    body > div.max-w-7xl > aside:last-of-type > div:first-child {
+      background:transparent !important;
+    }
+    body > div.max-w-7xl > main > div:first-child > div:last-child {
+      background:linear-gradient(180deg,#292929 0%,#090909 100%) !important;
+      color:#fff !important;
+      border:1px solid #b58b28 !important;
+      border-radius:7px !important;
+      box-shadow:0 3px 0 #050505,0 6px 12px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.2),inset 0 -2px 0 rgba(0,0,0,.4) !important;
+    }
+    body > div.max-w-7xl > main > div:first-child > div:last-child * {
+      color:#fff !important;
+      text-shadow:0 1px 2px #000 !important;
+    }
+    body > div.max-w-7xl > aside:first-of-type > div:first-child > div:first-child span {
+      color:#fff !important;
+      text-shadow:0 1px 3px #000,0 0 6px rgba(255,255,255,.12) !important;
+    }
+
+    /* 2000s desktop-button finish: bevel, highlight, hard lower edge and a real shadow.
+       Preserve each button's existing brand/status color while giving it the same raised feel. */
+    button,
+    [role="button"],
+    .menu-btn,
+    body > div.max-w-7xl > main [onclick],
+    body > div.max-w-7xl > aside [onclick] {
+      border-radius:6px !important;
+      box-shadow:0 2px 0 rgba(74,55,14,.28),0 5px 9px rgba(22,18,8,.18),inset 0 1px 0 rgba(255,255,255,.62),inset 0 -1px 0 rgba(70,48,7,.12) !important;
+      text-shadow:0 1px 0 rgba(255,255,255,.28);
+      transition:box-shadow .14s ease,transform .14s ease,filter .14s ease !important;
+    }
+    button:hover,
+    [role="button"]:hover,
+    body > div.max-w-7xl > main [onclick]:hover,
+    body > div.max-w-7xl > aside [onclick]:hover {
+      filter:brightness(1.045) saturate(1.04);
+      box-shadow:0 3px 0 rgba(74,55,14,.3),0 7px 12px rgba(22,18,8,.22),inset 0 1px 0 rgba(255,255,255,.78),inset 0 -1px 0 rgba(70,48,7,.15) !important;
+    }
+    button:active,
+    [role="button"]:active,
+    body > div.max-w-7xl > main [onclick]:active,
+    body > div.max-w-7xl > aside [onclick]:active {
+      transform:translateY(1px);
+      box-shadow:0 1px 0 rgba(74,55,14,.25),0 2px 4px rgba(22,18,8,.16),inset 0 1px 2px rgba(0,0,0,.12) !important;
+    }
+    html.dark button,
+    html.dark [role="button"],
+    html.dark body > div.max-w-7xl > main [onclick],
+    html.dark body > div.max-w-7xl > aside [onclick] {
+      box-shadow:0 2px 0 rgba(0,0,0,.62),0 5px 10px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.5) !important;
+      text-shadow:0 1px 1px rgba(0,0,0,.45);
+    }
+    html.dark button:hover,
+    html.dark [role="button"]:hover,
+    html.dark body > div.max-w-7xl > main [onclick]:hover,
+    html.dark body > div.max-w-7xl > aside [onclick]:hover {
+      box-shadow:0 3px 0 rgba(0,0,0,.7),0 7px 13px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(0,0,0,.55) !important;
+    }
+    button i,
+    [role="button"] i,
+    body > div.max-w-7xl > main [onclick] i,
+    body > div.max-w-7xl > aside [onclick] i {
+      filter:drop-shadow(0 1px 0 rgba(255,255,255,.72)) drop-shadow(0 2px 1px rgba(70,49,5,.28));
+      -webkit-text-stroke:.15px currentColor;
+    }
+    html.dark button i,
+    html.dark [role="button"] i,
+    html.dark body > div.max-w-7xl > main [onclick] i,
+    html.dark body > div.max-w-7xl > aside [onclick] i {
+      filter:drop-shadow(0 1px 1px rgba(0,0,0,.85)) drop-shadow(0 -1px 0 rgba(255,255,255,.12));
+    }
+    @media(max-width:1023px) {
+      body > div.max-w-7xl > aside:first-of-type,
+      body > div.max-w-7xl > aside:last-of-type {
+        top:0 !important;
+        margin-top:0 !important;
+        height:auto !important;
+      }
+    }
+
 </style>
 </head>
 <body class="bg-yellow-50/30 dark:bg-gray-900 text-gray-800 dark:text-gray-100 font-sans min-h-screen transition-colors duration-200">
