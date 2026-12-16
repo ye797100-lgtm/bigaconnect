@@ -575,162 +575,166 @@
     }
 
 
-    /* BIGACONNECT 2006 REFRESH: existing layout and brand stay intact. */
-    :root {
-      --bc-retro-line: #d2cbb8;
-      --bc-retro-shadow: 0 2px 4px rgba(40,34,14,.16), 0 1px 0 rgba(255,255,255,.9) inset;
-    }
+    /* BIGACONNECT 2006: stronger, unmistakable retro-social visual layer. */
     html:not(.dark) body {
       font-family: Verdana, Arial, sans-serif !important;
-      background: #e9e6dc !important;
-      color: #29291f !important;
+      background: #dcd8cc !important;
+      background-image: repeating-linear-gradient(0deg,rgba(255,255,255,.12) 0,rgba(255,255,255,.12) 1px,transparent 1px,transparent 4px) !important;
+      color: #28271f !important;
     }
-    html:not(.dark) body > .max-w-7xl {
-      background: #f2f0e8 !important;
-      border-left: 1px solid #d6d1c3;
-      border-right: 1px solid #d6d1c3;
-      box-shadow: 0 0 18px rgba(39,34,21,.10);
+    html:not(.dark) body > div.max-w-7xl {
+      background: #eeeae0 !important;
+      border-left: 1px solid #bdb6a5 !important;
+      border-right: 1px solid #bdb6a5 !important;
+      box-shadow: 0 0 0 1px rgba(255,255,255,.7), 0 4px 22px rgba(36,30,16,.22) !important;
     }
-    html:not(.dark) body > .max-w-7xl > aside:first-of-type {
-      background: linear-gradient(180deg,#fffef8 0%,#f2efe4 100%) !important;
-      border-right: 1px solid #cfc8b5 !important;
-      box-shadow: 2px 0 5px rgba(42,35,18,.07) !important;
+    html:not(.dark) body > div.max-w-7xl > aside:first-of-type {
+      background: linear-gradient(180deg,#fffef9 0%,#f2eddf 100%) !important;
+      border-right: 1px solid #bdb49f !important;
+      box-shadow: 3px 0 8px rgba(48,39,17,.12) !important;
     }
-    html:not(.dark) body > .max-w-7xl > aside:last-of-type {
-      background: linear-gradient(180deg,#f8f6ed 0%,#eeebdf 100%) !important;
-      border-left: 1px solid #d3cbb8 !important;
+    html:not(.dark) body > div.max-w-7xl > aside:last-of-type {
+      background: linear-gradient(180deg,#f9f6eb 0%,#eae5d7 100%) !important;
+      border-left: 1px solid #bdb49f !important;
+      box-shadow: -2px 0 6px rgba(48,39,17,.07) !important;
     }
-    html:not(.dark) body > .max-w-7xl > main {
-      background: #f4f2eb !important;
-      border-color: #d4cebf !important;
-    }
-    html:not(.dark) #pageTitle,
-    html:not(.dark) .page-content h3,
-    html:not(.dark) .page-content h4,
-    html:not(.dark) aside h3 {
-      font-family: Arial, Verdana, sans-serif !important;
-      letter-spacing: -.015em !important;
+    html:not(.dark) body > div.max-w-7xl > main {
+      background: #f3f0e7 !important;
+      border-color: #c8c0ae !important;
     }
     html:not(.dark) #pageTitle {
-      font-size: 20px !important;
-      font-weight: 800 !important;
-      text-shadow: 0 1px 0 #fff;
+      font-family: Arial, Verdana, sans-serif !important;
+      font-size: 21px !important;
+      font-weight: 900 !important;
+      color: #29271f !important;
+      text-shadow: 0 1px #fff, 0 2px 0 rgba(0,0,0,.08) !important;
     }
-    html:not(.dark) main > div:first-child {
-      border-bottom: 1px solid #cfc8b8 !important;
-      box-shadow: 0 1px 0 rgba(255,255,255,.85);
+    html:not(.dark) body > div.max-w-7xl > main > div:first-child {
+      background: linear-gradient(180deg,#fffef9 0%,#eee9dc 100%) !important;
+      border: 1px solid #c9c0ac !important;
+      border-top: 3px solid #e0b52d !important;
+      padding: 10px 12px !important;
+      box-shadow: 0 2px 5px rgba(44,36,17,.13), 0 1px 0 #fff inset !important;
     }
 
-    /* Warm, lightly dimensional social-network panels. */
-    html:not(.dark) .page-content > .bg-white,
-    html:not(.dark) #contentTimeline > .bg-white,
-    html:not(.dark) #contentProfile > .bg-white,
-    html:not(.dark) #contentExplore > .bg-white,
-    html:not(.dark) #contentBookmarks > .bg-white,
-    html:not(.dark) #contentNotifications > .bg-white,
-    html:not(.dark) #contentMessages > .bg-white {
-      background: linear-gradient(180deg,#fffefa 0%,#f8f6ee 100%) !important;
-      border: 1px solid #d0c9b7 !important;
-      box-shadow: 0 2px 5px rgba(49,41,22,.12), 0 1px 0 #fff inset !important;
+    /* Content panels: visible borders, warm paper and layered drop shadows. */
+    html:not(.dark) .page-content > div.bg-white,
+    html:not(.dark) .page-content div.bg-white.rounded-2xl,
+    html:not(.dark) .page-content div.bg-white.rounded-xl {
+      background: linear-gradient(180deg,#fffefa 0%,#f6f2e7 100%) !important;
+      border: 1px solid #c7bea9 !important;
+      border-top: 2px solid #e2c45f !important;
+      border-radius: 5px !important;
+      box-shadow: 0 3px 7px rgba(44,36,17,.17), 0 1px 0 #fff inset, 0 -1px 0 rgba(126,103,48,.08) inset !important;
     }
-    html:not(.dark) #contentTimeline > div:first-child {
-      border-top: 3px solid #e3b52b !important;
+    html:not(.dark) .page-content .rounded-2xl,
+    html:not(.dark) .page-content .rounded-xl {
+      border-radius: 5px !important;
     }
     html:not(.dark) .page-content .border-yellow-200,
-    html:not(.dark) .page-content .border-yellow-300,
-    html:not(.dark) aside.border-yellow-200 {
-      border-color: #d4cbb4 !important;
+    html:not(.dark) .page-content .border-yellow-300 {
+      border-color: #cfc29e !important;
     }
 
-    /* Glossy, beveled yellow buttons, a recognizable 2000s web detail. */
+    /* 2000s glossy / beveled buttons, including the common utility controls. */
     html:not(.dark) button.bg-yellow-400,
     html:not(.dark) button.bg-yellow-500,
-    html:not(.dark) .menu-btn.bg-yellow-400,
-    html:not(.dark) .menu-btn-mobile.bg-yellow-400 {
-      background: linear-gradient(180deg,#fff3ad 0%,#f6d85f 38%,#e6b82f 100%) !important;
-      color: #302811 !important;
-      border: 1px solid #c69a22 !important;
-      box-shadow: 0 2px 3px rgba(73,54,8,.22), 0 1px 0 rgba(255,255,255,.9) inset, 0 -1px 0 rgba(143,102,8,.18) inset !important;
-      text-shadow: 0 1px 0 rgba(255,255,255,.65) !important;
+    html:not(.dark) button[class*="bg-yellow-400"],
+    html:not(.dark) button[class*="bg-yellow-500"] {
+      background: linear-gradient(180deg,#fff8cf 0%,#f9e58c 22%,#edc94d 53%,#d7a51d 100%) !important;
+      color: #30270e !important;
+      border: 1px solid #b88b17 !important;
+      border-radius: 5px !important;
+      box-shadow: 0 2px 4px rgba(65,48,8,.28), 0 1px 0 rgba(255,255,255,.95) inset, 0 -2px 0 rgba(132,91,7,.13) inset !important;
+      text-shadow: 0 1px rgba(255,255,255,.7) !important;
     }
     html:not(.dark) button.bg-yellow-400:hover,
     html:not(.dark) button.bg-yellow-500:hover,
-    html:not(.dark) .menu-btn.bg-yellow-400:hover {
-      background: linear-gradient(180deg,#fff7c8 0%,#f8df78 38%,#edc342 100%) !important;
-      box-shadow: 0 3px 5px rgba(73,54,8,.25), 0 1px 0 #fff inset !important;
+    html:not(.dark) button[class*="bg-yellow-400"]:hover,
+    html:not(.dark) button[class*="bg-yellow-500"]:hover {
+      background: linear-gradient(180deg,#fffce2 0%,#ffed9e 25%,#f4d45f 60%,#e5b32c 100%) !important;
+      box-shadow: 0 3px 6px rgba(65,48,8,.3), 0 1px 0 #fff inset !important;
+      filter: saturate(1.08) !important;
     }
-    html:not(.dark) button.bg-yellow-400:active,
-    html:not(.dark) button.bg-yellow-500:active {
-      background: linear-gradient(180deg,#d9a923 0%,#f0c94b 100%) !important;
-      box-shadow: 0 1px 2px rgba(73,54,8,.2) inset !important;
+    html:not(.dark) button:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 2px rgba(65,48,8,.25) inset !important;
     }
 
-    /* Navigation reads as a site menu, not a stack of app pills. */
+    /* Navigation becomes compact, squared and tab-like. */
     html:not(.dark) .menu-btn {
       border: 1px solid transparent !important;
       border-radius: 4px !important;
-      color: #4c493d !important;
-      text-shadow: 0 1px 0 #fff;
+      color: #454133 !important;
+      text-shadow: 0 1px #fff !important;
     }
     html:not(.dark) .menu-btn:hover {
-      background: linear-gradient(180deg,#fffdf4 0%,#eee9d9 100%) !important;
-      border-color: #d9d0ba !important;
-      box-shadow: 0 1px 2px rgba(48,39,18,.10), 0 1px 0 #fff inset !important;
+      background: linear-gradient(180deg,#fffef8 0%,#e9e2d1 100%) !important;
+      border-color: #c9bea5 !important;
+      box-shadow: 0 2px 4px rgba(44,36,17,.13), 0 1px 0 #fff inset !important;
     }
     html:not(.dark) .menu-btn.bg-yellow-400 {
-      border-color: #cba63c !important;
-      box-shadow: inset 3px 0 0 #a77d13, 0 1px 2px rgba(48,39,18,.12), 0 1px 0 rgba(255,255,255,.65) inset !important;
+      background: linear-gradient(180deg,#fff3b1 0%,#f2d45c 55%,#dcae2a 100%) !important;
+      border: 1px solid #b9912b !important;
+      box-shadow: inset 4px 0 0 #987116, 0 2px 4px rgba(44,36,17,.16), 0 1px 0 #fff inset !important;
     }
-
-    /* Recessed form fields and composer. */
     html:not(.dark) input,
     html:not(.dark) select,
     html:not(.dark) textarea {
       background: #fffefa !important;
-      border: 1px solid #c9c3b4 !important;
-      box-shadow: 0 1px 2px rgba(44,38,24,.08) inset, 0 1px 0 #fff !important;
-      border-radius: 3px !important;
+      border: 1px solid #bdb49f !important;
+      border-radius: 4px !important;
+      box-shadow: 0 2px 3px rgba(44,36,17,.11) inset, 0 1px 0 #fff !important;
     }
     html:not(.dark) input:focus,
     html:not(.dark) select:focus,
     html:not(.dark) textarea:focus {
-      outline: 2px solid rgba(218,173,42,.24) !important;
-      border-color: #c49a2c !important;
-      box-shadow: 0 1px 2px rgba(44,38,24,.08) inset !important;
+      border-color: #c59a27 !important;
+      outline: 2px solid rgba(218,173,42,.3) !important;
     }
-    html:not(.dark) .page-content .shadow,
-    html:not(.dark) .page-content .shadow-sm,
-    html:not(.dark) .page-content .shadow-md,
-    html:not(.dark) aside .shadow-sm {
-      box-shadow: var(--bc-retro-shadow) !important;
-    }
-    html:not(.dark) .page-content .border-dashed {
-      background: #faf8f0 !important;
-    }
-    html:not(.dark) .page-content .text-gray-400 { color: #898575 !important; }
-    html:not(.dark) .page-content .text-gray-500 { color: #706d60 !important; }
 
-    /* Dark mode keeps its palette, with only restrained depth. */
-    html.dark body > .max-w-7xl > aside:first-of-type {
-      box-shadow: 2px 0 7px rgba(0,0,0,.22) !important;
+    /* Dark theme gets a real matching treatment too, not an accidental omission. */
+    html.dark body {
+      font-family: Verdana, Arial, sans-serif !important;
+      background: #171812 !important;
     }
-    html.dark .page-content .bg-gray-800 {
-      border: 1px solid #45483c;
-      box-shadow: 0 2px 5px rgba(0,0,0,.22), 0 1px 0 rgba(255,255,255,.035) inset;
+    html.dark body > div.max-w-7xl {
+      background: #22231d !important;
+      box-shadow: 0 0 24px rgba(0,0,0,.45) !important;
+    }
+    html.dark body > div.max-w-7xl > aside:first-of-type,
+    html.dark body > div.max-w-7xl > aside:last-of-type {
+      background: linear-gradient(180deg,#292a22 0%,#1e201a 100%) !important;
+      border-color: #55503a !important;
+      box-shadow: 2px 0 8px rgba(0,0,0,.3) !important;
+    }
+    html.dark body > div.max-w-7xl > main {
+      background: #25261f !important;
+    }
+    html.dark .page-content div.bg-gray-800,
+    html.dark .page-content div.bg-white {
+      border: 1px solid #5b5439 !important;
+      border-top: 2px solid #9d812d !important;
+      border-radius: 5px !important;
+      box-shadow: 0 3px 8px rgba(0,0,0,.3), 0 1px 0 rgba(255,255,255,.06) inset !important;
     }
     html.dark button.bg-yellow-400,
     html.dark button.bg-yellow-500 {
-      box-shadow: 0 2px 4px rgba(0,0,0,.28), 0 1px 0 rgba(255,255,255,.24) inset !important;
+      background: linear-gradient(180deg,#f9e58c 0%,#d7ad37 55%,#9f7619 100%) !important;
+      color: #241d0b !important;
+      border: 1px solid #98751d !important;
+      border-radius: 5px !important;
+      box-shadow: 0 2px 5px rgba(0,0,0,.38), 0 1px 0 rgba(255,255,255,.38) inset !important;
     }
-    @media (max-width: 1023px) {
-      html:not(.dark) body > .max-w-7xl {
-        border-left: 0;
-        border-right: 0;
-        box-shadow: none;
-      }
-      html:not(.dark) #mobileDrawer {
-        background: linear-gradient(180deg,#fffef8 0%,#f0ede2 100%) !important;
-        box-shadow: 5px 0 18px rgba(36,30,16,.22) !important;
+    html.dark .menu-btn { border-radius: 4px !important; }
+    html.dark input, html.dark select, html.dark textarea {
+      border-radius: 4px !important;
+      box-shadow: 0 2px 3px rgba(0,0,0,.25) inset !important;
+    }
+    @media(max-width:1023px) {
+      html:not(.dark) body > div.max-w-7xl {
+        border: 0 !important;
+        box-shadow: none !important;
       }
     }
 
