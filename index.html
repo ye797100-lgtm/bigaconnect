@@ -1210,7 +1210,7 @@
 
 
     
-    /* FINAL LAYOUT FIX: centered ceiling, white day sidebar, original brand colors. */
+    /* FINAL CEILING: one continuous black surface across the full center column. */
     body > div.max-w-7xl::before {
       content:"" !important;
       display:block !important;
@@ -1219,9 +1219,10 @@
       pointer-events:none !important;
       top:0 !important;
       left:16rem !important;
-      transform:none !important;
-      width:calc(100% - 36rem) !important;
+      right:20rem !important;
+      width:auto !important;
       height:100px !important;
+      transform:none !important;
       background:linear-gradient(180deg,#252525 0%,#080808 100%) !important;
       border-bottom:4px solid #e0b52d !important;
       box-shadow:0 5px 0 rgba(0,0,0,.24),0 11px 18px rgba(0,0,0,.22) !important;
@@ -1272,6 +1273,7 @@
     @media(max-width:1023px) {
       body > div.max-w-7xl::before {
         left:0 !important;
+        right:0 !important;
         width:100% !important;
         height:82px !important;
       }
