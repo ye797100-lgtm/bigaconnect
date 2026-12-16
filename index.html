@@ -1382,6 +1382,125 @@
       }
     }
 
+
+    /* FINAL CORRECTION: one continuous black ceiling, including the Akış title row.
+       The main column itself must be transparent above the content line; otherwise
+       its opaque paper background hides the wrapper's black ceiling. */
+    body > div.max-w-7xl {
+      position:relative !important;
+      isolation:isolate !important;
+    }
+    body > div.max-w-7xl > main {
+      background:transparent !important;
+      background-image:none !important;
+    }
+    html:not(.dark) body > div.max-w-7xl > main {
+      background:linear-gradient(to bottom,transparent 0,transparent 100px,#f3f0e7 100px) !important;
+    }
+    html.dark body > div.max-w-7xl > main {
+      background:linear-gradient(to bottom,transparent 0,transparent 100px,#191919 100px) !important;
+    }
+    body > div.max-w-7xl > main > div:first-child {
+      background:transparent !important;
+      background-image:none !important;
+      border:0 !important;
+      box-shadow:none !important;
+      position:relative !important;
+      z-index:2 !important;
+      min-height:58px !important;
+      margin-bottom:1rem !important;
+    }
+    body > div.max-w-7xl > main > div:first-child #pageTitle {
+      color:#fff !important;
+      text-shadow:0 1px 2px #000,0 0 7px rgba(255,255,255,.12) !important;
+    }
+    /* The desktop side columns move only two pixels farther down than before. */
+    body > div.max-w-7xl > aside:first-of-type,
+    body > div.max-w-7xl > aside:last-of-type {
+      top:6px !important;
+      margin-top:6px !important;
+      height:calc(100vh - 6px) !important;
+    }
+    @media(max-width:1023px) {
+      body > div.max-w-7xl > aside:first-of-type,
+      body > div.max-w-7xl > aside:last-of-type {
+        top:0 !important;
+        margin-top:0 !important;
+        height:auto !important;
+      }
+      body > div.max-w-7xl > main {
+        background:transparent !important;
+      }
+    }
+
+    /* Remove the leftover blue/navy utility surfaces in BOTH themes.
+       Keep the ceiling and brand blacks untouched. */
+    html:not(.dark) [class*="bg-blue-"],
+    html:not(.dark) [class*="bg-indigo-"],
+    html:not(.dark) [class*="bg-slate-"] {
+      background-color:#fffefa !important;
+      background-image:none !important;
+    }
+    html.dark [class*="bg-blue-"],
+    html.dark [class*="bg-indigo-"],
+    html.dark [class*="bg-slate-"] {
+      background-color:#242424 !important;
+      background-image:linear-gradient(180deg,#303030 0%,#1d1d1d 100%) !important;
+    }
+
+    /* Controls belong to the interface instead of all floating separately.
+       They lift only on hover/focus and press down when clicked. */
+    body > div.max-w-7xl > main button,
+    body > div.max-w-7xl > main [role="button"],
+    body > div.max-w-7xl > aside button,
+    body > div.max-w-7xl > aside [role="button"],
+    body > div.max-w-7xl > main [onclick],
+    body > div.max-w-7xl > aside [onclick] {
+      box-shadow:none !important;
+      text-shadow:none !important;
+      transition:box-shadow .14s ease,transform .14s ease,filter .14s ease !important;
+    }
+    body > div.max-w-7xl > main button:hover,
+    body > div.max-w-7xl > main [role="button"]:hover,
+    body > div.max-w-7xl > aside button:hover,
+    body > div.max-w-7xl > aside [role="button"]:hover,
+    body > div.max-w-7xl > main [onclick]:hover,
+    body > div.max-w-7xl > aside [onclick]:hover,
+    body > div.max-w-7xl > main button:focus-visible,
+    body > div.max-w-7xl > aside button:focus-visible {
+      box-shadow:0 2px 0 rgba(74,55,14,.3),0 5px 9px rgba(22,18,8,.2),inset 0 1px 0 rgba(255,255,255,.7) !important;
+      filter:brightness(1.035);
+    }
+    body > div.max-w-7xl > main button:active,
+    body > div.max-w-7xl > main [role="button"]:active,
+    body > div.max-w-7xl > aside button:active,
+    body > div.max-w-7xl > aside [role="button"]:active,
+    body > div.max-w-7xl > main [onclick]:active,
+    body > div.max-w-7xl > aside [onclick]:active {
+      transform:translateY(1px);
+      box-shadow:inset 0 1px 3px rgba(0,0,0,.2) !important;
+    }
+    html.dark body > div.max-w-7xl > main button:hover,
+    html.dark body > div.max-w-7xl > main [role="button"]:hover,
+    html.dark body > div.max-w-7xl > aside button:hover,
+    html.dark body > div.max-w-7xl > aside [role="button"]:hover,
+    html.dark body > div.max-w-7xl > main [onclick]:hover,
+    html.dark body > div.max-w-7xl > aside [onclick]:hover {
+      box-shadow:0 2px 0 rgba(0,0,0,.65),0 5px 10px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.18) !important;
+    }
+    body > div.max-w-7xl > main button i,
+    body > div.max-w-7xl > aside button i,
+    body > div.max-w-7xl > main [onclick] i,
+    body > div.max-w-7xl > aside [onclick] i {
+      filter:none !important;
+    }
+    body > div.max-w-7xl > main button:hover i,
+    body > div.max-w-7xl > aside button:hover i,
+    body > div.max-w-7xl > main [onclick]:hover i,
+    body > div.max-w-7xl > aside [onclick]:hover i {
+      filter:drop-shadow(0 1px 1px rgba(0,0,0,.28)) !important;
+    }
+
 </style>
 </head>
 <body class="bg-yellow-50/30 dark:bg-gray-900 text-gray-800 dark:text-gray-100 font-sans min-h-screen transition-colors duration-200">
