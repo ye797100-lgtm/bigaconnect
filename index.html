@@ -2609,7 +2609,7 @@
       if (tabName === 'bookmarks') loadBookmarks();
 
       const activeBtnId = 'menu' + tabName.charAt(0).toUpperCase() + tabName.slice(1);
-      const mobileActiveBtnId = 'mobile' + activeBtnId;
+      const mobileActiveBtnId = 'mobileMenu' + tabName.charAt(0).toUpperCase() + tabName.slice(1);
       document.querySelectorAll('.menu-btn, .menu-btn-mobile').forEach(btn => {
         const isMobile = btn.id.startsWith('mobileMenu') || btn.classList.contains('menu-btn-mobile');
         const baseClass = isMobile ? 'menu-btn-mobile' : 'menu-btn';
