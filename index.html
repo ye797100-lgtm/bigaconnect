@@ -574,6 +574,166 @@
       .post-image-frame .post-image-full { max-height:78vh; }
     }
 
+
+    /* BIGACONNECT 2006 REFRESH: existing layout and brand stay intact. */
+    :root {
+      --bc-retro-line: #d2cbb8;
+      --bc-retro-shadow: 0 2px 4px rgba(40,34,14,.16), 0 1px 0 rgba(255,255,255,.9) inset;
+    }
+    html:not(.dark) body {
+      font-family: Verdana, Arial, sans-serif !important;
+      background: #e9e6dc !important;
+      color: #29291f !important;
+    }
+    html:not(.dark) body > .max-w-7xl {
+      background: #f2f0e8 !important;
+      border-left: 1px solid #d6d1c3;
+      border-right: 1px solid #d6d1c3;
+      box-shadow: 0 0 18px rgba(39,34,21,.10);
+    }
+    html:not(.dark) body > .max-w-7xl > aside:first-of-type {
+      background: linear-gradient(180deg,#fffef8 0%,#f2efe4 100%) !important;
+      border-right: 1px solid #cfc8b5 !important;
+      box-shadow: 2px 0 5px rgba(42,35,18,.07) !important;
+    }
+    html:not(.dark) body > .max-w-7xl > aside:last-of-type {
+      background: linear-gradient(180deg,#f8f6ed 0%,#eeebdf 100%) !important;
+      border-left: 1px solid #d3cbb8 !important;
+    }
+    html:not(.dark) body > .max-w-7xl > main {
+      background: #f4f2eb !important;
+      border-color: #d4cebf !important;
+    }
+    html:not(.dark) #pageTitle,
+    html:not(.dark) .page-content h3,
+    html:not(.dark) .page-content h4,
+    html:not(.dark) aside h3 {
+      font-family: Arial, Verdana, sans-serif !important;
+      letter-spacing: -.015em !important;
+    }
+    html:not(.dark) #pageTitle {
+      font-size: 20px !important;
+      font-weight: 800 !important;
+      text-shadow: 0 1px 0 #fff;
+    }
+    html:not(.dark) main > div:first-child {
+      border-bottom: 1px solid #cfc8b8 !important;
+      box-shadow: 0 1px 0 rgba(255,255,255,.85);
+    }
+
+    /* Warm, lightly dimensional social-network panels. */
+    html:not(.dark) .page-content > .bg-white,
+    html:not(.dark) #contentTimeline > .bg-white,
+    html:not(.dark) #contentProfile > .bg-white,
+    html:not(.dark) #contentExplore > .bg-white,
+    html:not(.dark) #contentBookmarks > .bg-white,
+    html:not(.dark) #contentNotifications > .bg-white,
+    html:not(.dark) #contentMessages > .bg-white {
+      background: linear-gradient(180deg,#fffefa 0%,#f8f6ee 100%) !important;
+      border: 1px solid #d0c9b7 !important;
+      box-shadow: 0 2px 5px rgba(49,41,22,.12), 0 1px 0 #fff inset !important;
+    }
+    html:not(.dark) #contentTimeline > div:first-child {
+      border-top: 3px solid #e3b52b !important;
+    }
+    html:not(.dark) .page-content .border-yellow-200,
+    html:not(.dark) .page-content .border-yellow-300,
+    html:not(.dark) aside.border-yellow-200 {
+      border-color: #d4cbb4 !important;
+    }
+
+    /* Glossy, beveled yellow buttons, a recognizable 2000s web detail. */
+    html:not(.dark) button.bg-yellow-400,
+    html:not(.dark) button.bg-yellow-500,
+    html:not(.dark) .menu-btn.bg-yellow-400,
+    html:not(.dark) .menu-btn-mobile.bg-yellow-400 {
+      background: linear-gradient(180deg,#fff3ad 0%,#f6d85f 38%,#e6b82f 100%) !important;
+      color: #302811 !important;
+      border: 1px solid #c69a22 !important;
+      box-shadow: 0 2px 3px rgba(73,54,8,.22), 0 1px 0 rgba(255,255,255,.9) inset, 0 -1px 0 rgba(143,102,8,.18) inset !important;
+      text-shadow: 0 1px 0 rgba(255,255,255,.65) !important;
+    }
+    html:not(.dark) button.bg-yellow-400:hover,
+    html:not(.dark) button.bg-yellow-500:hover,
+    html:not(.dark) .menu-btn.bg-yellow-400:hover {
+      background: linear-gradient(180deg,#fff7c8 0%,#f8df78 38%,#edc342 100%) !important;
+      box-shadow: 0 3px 5px rgba(73,54,8,.25), 0 1px 0 #fff inset !important;
+    }
+    html:not(.dark) button.bg-yellow-400:active,
+    html:not(.dark) button.bg-yellow-500:active {
+      background: linear-gradient(180deg,#d9a923 0%,#f0c94b 100%) !important;
+      box-shadow: 0 1px 2px rgba(73,54,8,.2) inset !important;
+    }
+
+    /* Navigation reads as a site menu, not a stack of app pills. */
+    html:not(.dark) .menu-btn {
+      border: 1px solid transparent !important;
+      border-radius: 4px !important;
+      color: #4c493d !important;
+      text-shadow: 0 1px 0 #fff;
+    }
+    html:not(.dark) .menu-btn:hover {
+      background: linear-gradient(180deg,#fffdf4 0%,#eee9d9 100%) !important;
+      border-color: #d9d0ba !important;
+      box-shadow: 0 1px 2px rgba(48,39,18,.10), 0 1px 0 #fff inset !important;
+    }
+    html:not(.dark) .menu-btn.bg-yellow-400 {
+      border-color: #cba63c !important;
+      box-shadow: inset 3px 0 0 #a77d13, 0 1px 2px rgba(48,39,18,.12), 0 1px 0 rgba(255,255,255,.65) inset !important;
+    }
+
+    /* Recessed form fields and composer. */
+    html:not(.dark) input,
+    html:not(.dark) select,
+    html:not(.dark) textarea {
+      background: #fffefa !important;
+      border: 1px solid #c9c3b4 !important;
+      box-shadow: 0 1px 2px rgba(44,38,24,.08) inset, 0 1px 0 #fff !important;
+      border-radius: 3px !important;
+    }
+    html:not(.dark) input:focus,
+    html:not(.dark) select:focus,
+    html:not(.dark) textarea:focus {
+      outline: 2px solid rgba(218,173,42,.24) !important;
+      border-color: #c49a2c !important;
+      box-shadow: 0 1px 2px rgba(44,38,24,.08) inset !important;
+    }
+    html:not(.dark) .page-content .shadow,
+    html:not(.dark) .page-content .shadow-sm,
+    html:not(.dark) .page-content .shadow-md,
+    html:not(.dark) aside .shadow-sm {
+      box-shadow: var(--bc-retro-shadow) !important;
+    }
+    html:not(.dark) .page-content .border-dashed {
+      background: #faf8f0 !important;
+    }
+    html:not(.dark) .page-content .text-gray-400 { color: #898575 !important; }
+    html:not(.dark) .page-content .text-gray-500 { color: #706d60 !important; }
+
+    /* Dark mode keeps its palette, with only restrained depth. */
+    html.dark body > .max-w-7xl > aside:first-of-type {
+      box-shadow: 2px 0 7px rgba(0,0,0,.22) !important;
+    }
+    html.dark .page-content .bg-gray-800 {
+      border: 1px solid #45483c;
+      box-shadow: 0 2px 5px rgba(0,0,0,.22), 0 1px 0 rgba(255,255,255,.035) inset;
+    }
+    html.dark button.bg-yellow-400,
+    html.dark button.bg-yellow-500 {
+      box-shadow: 0 2px 4px rgba(0,0,0,.28), 0 1px 0 rgba(255,255,255,.24) inset !important;
+    }
+    @media (max-width: 1023px) {
+      html:not(.dark) body > .max-w-7xl {
+        border-left: 0;
+        border-right: 0;
+        box-shadow: none;
+      }
+      html:not(.dark) #mobileDrawer {
+        background: linear-gradient(180deg,#fffef8 0%,#f0ede2 100%) !important;
+        box-shadow: 5px 0 18px rgba(36,30,16,.22) !important;
+      }
+    }
+
   </style>
 </head>
 <body class="bg-yellow-50/30 dark:bg-gray-900 text-gray-800 dark:text-gray-100 font-sans min-h-screen transition-colors duration-200">
