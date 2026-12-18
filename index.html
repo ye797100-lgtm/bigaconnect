@@ -1119,13 +1119,21 @@
     html.dark #mobileDrawer { background:#202020 !important; color:#f4f0e5 !important; }
 
 
-    /* Extend the same ceiling and gold seam through the viewport's outer gutters. */
+    /* One uninterrupted ceiling: paint the page gutters AND the grid gaps black. */
     body {
+      background-color:#fff !important;
       background-image:linear-gradient(to bottom,#080808 0 96px,#e0b52d 96px 100px,transparent 100px) !important;
       background-repeat:no-repeat !important;
       background-size:100% 100px !important;
     }
-    /* Give the weekly ranking card clear space beneath the ceiling. */
+    body > div.max-w-7xl {
+      background:#080808 !important;
+      background-image:linear-gradient(to bottom,#080808 0 100px,#fff 100px 100%) !important;
+    }
+    html.dark body > div.max-w-7xl {
+      background-image:linear-gradient(to bottom,#080808 0 100px,#202020 100px 100%) !important;
+    }
+    /* The black ceiling now joins across the outer gutters and every column gap. */
     @media(min-width:1024px) {
       body > div.max-w-7xl > aside:last-of-type > div:first-child {
         margin-top:6rem !important;
@@ -1135,6 +1143,12 @@
       body {
         background-image:linear-gradient(to bottom,#080808 0 78px,#e0b52d 78px 82px,transparent 82px) !important;
         background-size:100% 82px !important;
+      }
+      body > div.max-w-7xl {
+        background-image:linear-gradient(to bottom,#080808 0 82px,#fff 82px 100%) !important;
+      }
+      html.dark body > div.max-w-7xl {
+        background-image:linear-gradient(to bottom,#080808 0 82px,#202020 82px 100%) !important;
       }
     }
 </style>
