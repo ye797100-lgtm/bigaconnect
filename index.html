@@ -1393,6 +1393,43 @@
     html:not(.dark) #mobileDrawer > div:first-child > div:first-child span { color:#fff !important; }
     html:not(.dark) #mobileDrawer > div:first-child > div:first-child span span { color:#efc64b !important; }
 
+
+    /* SINGLE CONTINUOUS CEILING: spans the full desktop layout, not just main. */
+    @media (min-width:1024px) {
+      body > div.max-w-7xl {
+        position:relative !important;
+        isolation:isolate !important;
+        overflow:visible !important;
+      }
+      body > div.max-w-7xl > aside:first-of-type,
+      body > div.max-w-7xl > main,
+      body > div.max-w-7xl > aside:last-of-type {
+        position:relative !important;
+        background-color:transparent !important;
+        background-image:linear-gradient(to bottom,#080808 0,#080808 108px,#ffffff 108px,#ffffff 100%) !important;
+      }
+      html.dark body > div.max-w-7xl > aside:first-of-type,
+      html.dark body > div.max-w-7xl > main,
+      html.dark body > div.max-w-7xl > aside:last-of-type {
+        background-image:linear-gradient(to bottom,#080808 0,#080808 108px,#1f2937 108px,#1f2937 100%) !important;
+      }
+      body > div.max-w-7xl > aside:last-of-type { padding-top:108px !important; }
+      body > div.max-w-7xl > main > div:first-child {
+        background:transparent !important; background-color:transparent !important;
+        border-bottom:0 !important; box-shadow:none !important;
+        min-height:108px !important; margin-top:-1.5rem !important;
+        padding-top:24px !important;
+      }
+      body > div.max-w-7xl > main::before { display:none !important; content:none !important; }
+      body > div.max-w-7xl::after {
+        content:"" !important; position:absolute !important;
+        z-index:2147483647 !important; pointer-events:none !important;
+        top:104px !important; left:0 !important; right:0 !important;
+        height:4px !important; background:#e0b52d !important;
+        box-shadow:0 4px 10px rgba(0,0,0,.24) !important;
+      }
+    }
+
 </style>
 </head>
 <body class="bg-yellow-50/30 dark:bg-gray-900 text-gray-800 dark:text-gray-100 font-sans min-h-screen transition-colors duration-200">
