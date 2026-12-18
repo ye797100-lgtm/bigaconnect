@@ -792,192 +792,6 @@
       border-color: #414141 !important;
     }
 
-    /* FINAL VISUAL POLISH: complete black ceiling, full-width title plates, stronger paper depth. */
-    html:not(.dark) body > div.max-w-7xl > main > div:first-child {
-      width: calc(100% + 3rem) !important;
-      margin: -1.5rem -1.5rem 1.1rem !important;
-      min-height: 58px !important;
-      padding: 13px 18px !important;
-      box-sizing: border-box !important;
-      background: linear-gradient(180deg,#303030 0%,#171717 100%) !important;
-      border: 1px solid #080808 !important;
-      border-bottom: 3px solid #d7ad36 !important;
-      border-radius: 0 !important;
-      box-shadow: 0 4px 10px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.12) !important;
-    }
-    html:not(.dark) body > div.max-w-7xl > main > div:first-child #pageTitle {
-      color:#fff !important; text-shadow:0 1px 2px #000 !important;
-    }
-    html:not(.dark) body > div.max-w-7xl > aside:first-of-type > div:first-child,
-    html:not(.dark) #mobileDrawer > div:first-child {
-      background:#171717 !important;
-      border-color:#353535 !important;
-      box-shadow:0 4px 10px rgba(0,0,0,.28) !important;
-    }
-    html:not(.dark) body > div.max-w-7xl > aside:first-of-type > div:first-child > div:first-child,
-    html:not(.dark) #mobileDrawer > div:first-child > div:first-child {
-      background:linear-gradient(180deg,#303030 0%,#171717 100%) !important;
-      border-bottom:3px solid #d7ad36 !important;
-    }
-    /* Every card heading is a complete black title plate, not a short black text patch. */
-    html:not(.dark) .page-content .bg-white > h3,
-    html:not(.dark) .page-content .bg-white > div > h3,
-    html:not(.dark) body > div.max-w-7xl > aside:last-of-type .bg-white > div:first-child {
-      background:linear-gradient(180deg,#303030 0%,#171717 100%) !important;
-      color:#fff !important;
-      border:1px solid #353535 !important;
-      border-bottom:3px solid #d7ad36 !important;
-      border-radius:4px !important;
-      padding:10px 12px !important;
-      margin:-5px -5px 12px !important;
-      min-height:40px !important;
-      display:flex !important;
-      align-items:center !important;
-      box-shadow:0 3px 7px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.12) !important;
-      text-shadow:0 1px 2px #000 !important;
-    }
-    html:not(.dark) .page-content .bg-white > h3 i,
-    html:not(.dark) .page-content .bg-white > div > h3 i,
-    html:not(.dark) body > div.max-w-7xl > aside:last-of-type .bg-white > div:first-child h3 i {
-      color:#f2c744 !important;
-    }
-    /* Remove blue/navy casts from all daytime structural surfaces. */
-    html:not(.dark) body > div.max-w-7xl > main,
-    html:not(.dark) body > div.max-w-7xl > aside,
-    html:not(.dark) body > div.max-w-7xl > aside:first-of-type > div,
-    html:not(.dark) body > div.max-w-7xl > aside:last-of-type > div {
-      background-color:#eeeae0 !important;
-    }
-    html:not(.dark) body > div.max-w-7xl > aside:first-of-type > div:first-child,
-    html:not(.dark) body > div.max-w-7xl > main > div:first-child {
-      background:linear-gradient(180deg,#303030 0%,#171717 100%) !important;
-    }
-    /* Stronger layered shadows on warm-white panels, with a subtle raised paper edge. */
-    html:not(.dark) .page-content .bg-white,
-    html:not(.dark) body > div.max-w-7xl > aside:last-of-type .bg-white {
-      box-shadow:0 5px 12px rgba(35,29,16,.22),0 1px 2px rgba(35,29,16,.12),inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(126,103,48,.12) !important;
-    }
-    html:not(.dark) .page-content .bg-white > h3,
-    html:not(.dark) .page-content .bg-white > div > h3 {
-      width:calc(100% + 10px) !important;
-      box-sizing:border-box !important;
-    }
-    @media(max-width:1023px) {
-      html:not(.dark) body > div.max-w-7xl > main > div:first-child {
-        width:calc(100% + 1.5rem) !important;
-        margin-left:-.75rem !important;
-        margin-right:-.75rem !important;
-      }
-    }
-
-
-    /* BigaConnect unified visual system: one continuous ceiling, calm idle controls,
-       and a single clearly selected navigation item. */
-    :root {
-      --bc-ceiling:#111;
-      --bc-ceiling-edge:#d9ae32;
-      --bc-paper:#f3f0e7;
-      --bc-paper-panel:#fffdf7;
-      --bc-charcoal:#202020;
-      --bc-charcoal-panel:#292929;
-      --bc-gold:#d7ad36;
-    }
-
-    body > div.max-w-7xl {
-      position:relative !important;
-      isolation:isolate !important;
-    }
-    body > div.max-w-7xl::before {
-      content:"";
-      position:absolute;
-      z-index:0;
-      pointer-events:none;
-      top:0;
-      left:50%;
-      transform:translateX(-50%);
-      width:100vw;
-      height:100px;
-      background:linear-gradient(180deg,#242424 0%,#080808 100%);
-      border-bottom:4px solid var(--bc-ceiling-edge);
-      box-shadow:0 5px 0 rgba(0,0,0,.24),0 10px 18px rgba(0,0,0,.16);
-    }
-    body > div.max-w-7xl > aside,
-    body > div.max-w-7xl > main {
-      position:relative !important;
-      z-index:1 !important;
-    }
-
-    /* The main header is an actual black plate, not transparent text on a white column. */
-    body > div.max-w-7xl > main {
-      background:transparent !important;
-      background-image:none !important;
-    }
-    body > div.max-w-7xl > main > div:first-child {
-      width:calc(100% + 3rem) !important;
-      min-height:100px !important;
-      box-sizing:border-box !important;
-      margin:-1.5rem -1.5rem 1.15rem !important;
-      padding:24px 24px 17px !important;
-      display:flex !important;
-      align-items:center !important;
-      background:linear-gradient(180deg,#242424 0%,#080808 100%) !important;
-      color:#fff !important;
-      border:0 !important;
-      border-bottom:4px solid var(--bc-ceiling-edge) !important;
-      border-radius:0 !important;
-      box-shadow:0 5px 0 rgba(0,0,0,.24),0 10px 18px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.12) !important;
-      position:relative !important;
-      z-index:2 !important;
-    }
-    body > div.max-w-7xl > main > div:first-child #pageTitle {
-      color:#fff !important;
-      text-shadow:0 1px 2px #000,0 0 7px rgba(255,255,255,.12) !important;
-    }
-    body > div.max-w-7xl > main > div:first-child > div:last-child {
-      background:linear-gradient(180deg,#292929 0%,#090909 100%) !important;
-      color:#fff !important;
-      border:1px solid #b58b28 !important;
-      border-radius:6px !important;
-      box-shadow:0 2px 0 #050505,0 4px 8px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -2px 0 rgba(0,0,0,.35) !important;
-    }
-    body > div.max-w-7xl > main > div:first-child > div:last-child * {
-      color:#fff !important;
-      text-shadow:0 1px 2px #000 !important;
-    }
-
-    /* Preserve the sidebars' existing surfaces. Only the top strip is see-through
-       so the same black ceiling runs behind the logo and right rail. */
-    body > div.max-w-7xl > aside:first-of-type,
-    body > div.max-w-7xl > aside:last-of-type {
-      top:8px !important;
-      margin-top:8px !important;
-      height:calc(100vh - 8px) !important;
-    }
-    html:not(.dark) body > div.max-w-7xl > aside:first-of-type {
-      background:linear-gradient(to bottom,transparent 0,transparent 100px,#fff 100px) !important;
-    }
-    html:not(.dark) body > div.max-w-7xl > aside:last-of-type {
-      background:linear-gradient(to bottom,transparent 0,transparent 100px,#f3f0e7 100px) !important;
-    }
-    html.dark body > div.max-w-7xl > aside:first-of-type,
-    html.dark body > div.max-w-7xl > aside:last-of-type {
-      background:linear-gradient(to bottom,transparent 0,transparent 100px,#202020 100px) !important;
-    }
-    body > div.max-w-7xl > aside:first-of-type > div:first-child,
-    body > div.max-w-7xl > aside:first-of-type > div:first-child > div:first-child,
-    body > div.max-w-7xl > aside:last-of-type > div:first-child {
-      background:transparent !important;
-      background-image:none !important;
-      box-shadow:none !important;
-    }
-    body > div.max-w-7xl > aside:first-of-type > div:first-child > div:first-child > span {
-      color:#fff !important;
-      text-shadow:0 1px 3px #000,0 0 6px rgba(255,255,255,.12) !important;
-    }
-    body > div.max-w-7xl > aside:first-of-type > div:first-child > div:first-child > span span {
-      color:#efc64b !important;
-    }
-
     /* Neutralize Tailwind's blue-tinted navy utilities, including gray-900
        (Tailwind's gray-900 is a blue charcoal, not a neutral black). */
     html:not(.dark) [class*="bg-blue-"],
@@ -1192,282 +1006,40 @@
       color:#f0c54c !important;
     }
 
-    @media(max-width:1023px) {
-      body > div.max-w-7xl::before { height:82px; }
-      body > div.max-w-7xl > main > div:first-child {
-        width:calc(100% + 1.5rem) !important;
-        min-height:82px !important;
-        margin:-.75rem -.75rem 1rem !important;
-        padding:19px 16px 13px !important;
-      }
-      body > div.max-w-7xl > aside:first-of-type,
-      body > div.max-w-7xl > aside:last-of-type {
-        top:0 !important;
-        margin-top:0 !important;
-        height:auto !important;
-      }
-    }
 
-
-    
-    /* SINGLE SOURCE OF TRUTH: central ceiling only. Sidebars are deliberately untouched. */
-    body > div.max-w-7xl > main {
-      position:relative !important;
-      isolation:isolate !important;
-      background:transparent !important;
-      background-image:none !important;
-    }
-    body > div.max-w-7xl > main::before {
-      content:"" !important;
-      position:absolute !important;
-      top:0 !important;
-      left:0 !important;
-      right:0 !important;
-      height:100px !important;
-      z-index:2147483646 !important;
-      pointer-events:none !important;
-      background:#080808 !important;
-      border-bottom:4px solid #e0b52d !important;
-      box-shadow:0 5px 0 rgba(0,0,0,.24),0 11px 18px rgba(0,0,0,.22) !important;
-    }
-    body > div.max-w-7xl > main > div:first-child {
-      position:relative !important;
-      z-index:2147483647 !important;
-      display:flex !important;
-      align-items:center !important;
-      box-sizing:border-box !important;
-      width:calc(100% + 3rem) !important;
-      min-height:100px !important;
-      margin:-1.5rem -1.5rem 1.25rem !important;
-      padding:24px 24px 17px !important;
-      background:#080808 !important;
-      background-image:none !important;
-      border:0 !important;
-      border-bottom:4px solid #e0b52d !important;
-      border-radius:0 !important;
-      box-shadow:0 5px 0 rgba(0,0,0,.24),0 11px 18px rgba(0,0,0,.22) !important;
-      color:#fff !important;
-    }
-    body > div.max-w-7xl > main > div:first-child * {
-      background-color:transparent !important;
-      background-image:none !important;
-    }
-    body > div.max-w-7xl > main > div:first-child #pageTitle,
-    body > div.max-w-7xl > main > div:first-child h2,
-    body > div.max-w-7xl > main > div:first-child h3,
-    body > div.max-w-7xl > main > div:first-child h4,
-    body > div.max-w-7xl > main > div:first-child span,
-    body > div.max-w-7xl > main > div:first-child i,
-    body > div.max-w-7xl > main > div:first-child button {
-      color:#fff !important;
-      text-shadow:0 1px 2px #000 !important;
-    }
-    body > div.max-w-7xl > main > div:first-child button {
-      border-color:#d9ad2b !important;
-      box-shadow:none !important;
-    }
-    html:not(.dark) body > div.max-w-7xl > aside:first-of-type,
-    html:not(.dark) body > div.max-w-7xl > aside:first-of-type > div:first-child {
-      background:#fff !important;
-      color:#29271f !important;
-      border-color:#eee4c8 !important;
-      box-shadow:none !important;
-    }
-    body > div.max-w-7xl > aside:last-of-type {
-      padding-top:7rem !important;
-    }
-    html:not(.dark) body > div.max-w-7xl > aside:last-of-type {
-      background:#fff !important;
-    }
-    @media(max-width:1023px) {
-      body > div.max-w-7xl > main::before { height:82px !important; }
-      body > div.max-w-7xl > main > div:first-child {
-        width:calc(100% + 1.5rem) !important;
-        min-height:82px !important;
-        margin:-.75rem -.75rem 1rem !important;
-        padding:19px 16px 13px !important;
-      }
-    }
-
-    /* Final responsive correction: one ceiling layer, consistent sidebar surfaces. */
-    body > div.max-w-7xl::before { display:none !important; content:none !important; }
-    body > div.max-w-7xl > main {
-      position:relative !important; isolation:isolate !important;
-      background:transparent !important; background-image:none !important;
-    }
-    body > div.max-w-7xl > main::before {
-      content:"" !important; position:absolute !important;
-      z-index:2147483646 !important; pointer-events:none !important;
-      top:0 !important; left:0 !important; right:0 !important;
-      height:100px !important; background:#080808 !important;
-      border:0 !important; box-shadow:none !important;
-    }
-    body > div.max-w-7xl > main > div:first-child {
-      position:relative !important; z-index:2147483647 !important;
-      display:flex !important; align-items:center !important;
-      box-sizing:border-box !important; width:calc(100% + 3rem) !important;
-      min-height:100px !important; margin:-1.5rem -1.5rem 1.25rem !important;
-      padding:24px 24px 17px !important; background:#080808 !important;
-      background-image:none !important; border:0 !important;
-      border-bottom:4px solid #e0b52d !important; border-radius:0 !important;
-      box-shadow:0 5px 0 rgba(0,0,0,.24),0 11px 18px rgba(0,0,0,.22) !important;
-      color:#fff !important;
-    }
-    body > div.max-w-7xl > main > div:first-child * { background-image:none !important; }
-    body > div.max-w-7xl > main > div:first-child #pageTitle,
-    body > div.max-w-7xl > main > div:first-child h2,
-    body > div.max-w-7xl > main > div:first-child h3,
-    body > div.max-w-7xl > main > div:first-child h4,
-    body > div.max-w-7xl > main > div:first-child span,
-    body > div.max-w-7xl > main > div:first-child i { color:#fff !important; }
-    body > div.max-w-7xl > main > div:first-child > div:last-child {
-      background:linear-gradient(180deg,#292929 0%,#090909 100%) !important;
-    }
-    /* The previous mobile rule painted the drawer's whole inner wrapper black. */
-    html:not(.dark) #mobileDrawer {
-      background:#fff !important; color:#29271f !important; border-color:#eee4c8 !important;
-    }
-    html:not(.dark) #mobileDrawer > div:first-child {
-      background:transparent !important; background-image:none !important;
-      border:0 !important; box-shadow:none !important;
-    }
-    html:not(.dark) #mobileDrawer > div:first-child > div:first-child {
-      background:linear-gradient(180deg,#292929 0%,#080808 100%) !important;
-      color:#fff !important; border:0 !important;
-      border-bottom:3px solid #e0b52d !important; border-radius:0 !important;
-      box-shadow:0 3px 7px rgba(0,0,0,.22) !important;
-    }
-    html:not(.dark) #mobileDrawer > div:first-child > div:first-child span { color:#fff !important; }
-    html:not(.dark) #mobileDrawer > div:first-child > div:first-child span span { color:#efc64b !important; }
-    html.dark #mobileDrawer { background:#202020 !important; color:#f4f0e5 !important; border-color:#49443a !important; }
-    html.dark #mobileDrawer > div:first-child { background:transparent !important; background-image:none !important; }
-    @media(max-width:1023px) {
-      body > div.max-w-7xl > main::before { height:82px !important; }
-      body > div.max-w-7xl > main > div:first-child {
-        width:calc(100% + 1.5rem) !important; min-height:82px !important;
-        margin:-.75rem -.75rem 1rem !important; padding:19px 16px 13px !important;
-      }
-    }
-
-
-    /* One continuous black ceiling across all three desktop columns. */
-    @media (min-width:1024px) {
-      body > div.max-w-7xl {
-        position:relative !important;
-        isolation:isolate !important;
-        background:#080808 !important;
-      }
-      body > div.max-w-7xl > aside:first-of-type,
-      body > div.max-w-7xl > main,
-      body > div.max-w-7xl > aside:last-of-type {
-        background-color:transparent !important;
-        background-image:linear-gradient(to bottom,#080808 0,#080808 100px,#fff 100px,#fff 100%) !important;
-        position:relative !important;
-        z-index:1 !important;
-      }
-      html.dark body > div.max-w-7xl > aside:first-of-type,
-      html.dark body > div.max-w-7xl > main,
-      html.dark body > div.max-w-7xl > aside:last-of-type {
-        background-image:linear-gradient(to bottom,#080808 0,#080808 100px,#1f2937 100px,#1f2937 100%) !important;
-      }
-      body > div.max-w-7xl > main::before { display:none !important; content:none !important; }
-      body > div.max-w-7xl > main > div:first-child {
-        background:#080808 !important;
-        border-bottom:4px solid #e0b52d !important;
-        box-shadow:none !important;
-      }
-      html:not(.dark) body > div.max-w-7xl > aside:first-of-type > div:first-child > div:first-child > span {
-        color:#fff !important;
-      }
-    }
-    /* Mobile drawer stays light in light mode; only its compact brand header is black. */
-    html:not(.dark) #mobileDrawer {
-      background:#fff !important;
-      color:#29271f !important;
-    }
-    html:not(.dark) #mobileDrawer > div:first-child > div:first-child {
-      background:#080808 !important;
-      color:#fff !important;
-      border-bottom:3px solid #e0b52d !important;
-    }
-    html:not(.dark) #mobileDrawer > div:first-child > div:first-child span { color:#fff !important; }
-    html:not(.dark) #mobileDrawer > div:first-child > div:first-child span span { color:#efc64b !important; }
-
-
-    /* SINGLE CONTINUOUS CEILING: spans the full desktop layout, not just main. */
-    @media (min-width:1024px) {
-      body > div.max-w-7xl {
-        position:relative !important;
-        isolation:isolate !important;
-        overflow:visible !important;
-      }
-      body > div.max-w-7xl > aside:first-of-type,
-      body > div.max-w-7xl > main,
-      body > div.max-w-7xl > aside:last-of-type {
-        position:relative !important;
-        background-color:transparent !important;
-        background-image:linear-gradient(to bottom,#080808 0,#080808 108px,#ffffff 108px,#ffffff 100%) !important;
-      }
-      html.dark body > div.max-w-7xl > aside:first-of-type,
-      html.dark body > div.max-w-7xl > main,
-      html.dark body > div.max-w-7xl > aside:last-of-type {
-        background-image:linear-gradient(to bottom,#080808 0,#080808 108px,#1f2937 108px,#1f2937 100%) !important;
-      }
-      body > div.max-w-7xl > aside:last-of-type { padding-top:108px !important; }
-      body > div.max-w-7xl > main > div:first-child {
-        background:transparent !important; background-color:transparent !important;
-        border-bottom:0 !important; box-shadow:none !important;
-        min-height:108px !important; margin-top:-1.5rem !important;
-        padding-top:24px !important;
-      }
-      body > div.max-w-7xl > main::before { display:none !important; content:none !important; }
-      body > div.max-w-7xl::after {
-        content:"" !important; position:absolute !important;
-        z-index:2147483647 !important; pointer-events:none !important;
-        top:104px !important; left:0 !important; right:0 !important;
-        height:4px !important; background:#e0b52d !important;
-        box-shadow:0 4px 10px rgba(0,0,0,.24) !important;
-      }
-    }
-
-
-    /* FINAL FIX: paint the ceiling as one overlay above every content column.
-       The left navigation keeps its own white surface on desktop. */
+    /* ONE CEILING RULESET: a single black top band, with the original surfaces below. */
     body > div.max-w-7xl {
       position:relative !important;
       isolation:isolate !important;
+      background:#fff !important;
     }
-    body > div.max-w-7xl::before {
-      content:"" !important;
-      position:absolute !important;
-      top:0 !important;
-      left:16rem !important;
-      right:0 !important;
-      height:100px !important;
-      background:#080808 !important;
-      z-index:25 !important;
-      pointer-events:none !important;
+    body > div.max-w-7xl > aside:first-of-type,
+    body > div.max-w-7xl > main,
+    body > div.max-w-7xl > aside:last-of-type {
+      position:relative !important;
+      background-color:transparent !important;
+      background-image:linear-gradient(to bottom,#080808 0,#080808 100px,#fff 100px,#fff 100%) !important;
+    }
+    html.dark body > div.max-w-7xl > aside:first-of-type,
+    html.dark body > div.max-w-7xl > main,
+    html.dark body > div.max-w-7xl > aside:last-of-type {
+      background-image:linear-gradient(to bottom,#080808 0,#080808 100px,#202020 100px,#202020 100%) !important;
     }
     body > div.max-w-7xl::after {
       content:"" !important;
       position:absolute !important;
       top:96px !important;
-      left:16rem !important;
+      left:0 !important;
       right:0 !important;
       height:4px !important;
       background:#e0b52d !important;
-      box-shadow:0 4px 10px rgba(0,0,0,.28) !important;
-      z-index:26 !important;
+      box-shadow:0 3px 7px rgba(0,0,0,.22) !important;
       pointer-events:none !important;
-    }
-    body > div.max-w-7xl > main {
-      position:relative !important;
-      z-index:auto !important;
-      background-image:none !important;
+      z-index:40 !important;
     }
     body > div.max-w-7xl > main > div:first-child {
       position:relative !important;
-      z-index:30 !important;
+      z-index:41 !important;
       box-sizing:border-box !important;
       width:calc(100% + 3rem) !important;
       min-height:100px !important;
@@ -1491,32 +1063,60 @@
     body > div.max-w-7xl > main > div:first-child i {
       color:#fff !important;
     }
-    body > div.max-w-7xl > aside:last-of-type {
-      position:sticky !important;
-      top:0 !important;
-      z-index:auto !important;
-      padding-top:100px !important;
+    /* Keep the left navigation surface white below the shared black ceiling. */
+    html:not(.dark) body > div.max-w-7xl > aside:first-of-type {
+      background-image:linear-gradient(to bottom,#080808 0,#080808 100px,#fff 100px,#fff 100%) !important;
+    }
+    html:not(.dark) body > div.max-w-7xl > aside:first-of-type > div:first-child,
+    html:not(.dark) body > div.max-w-7xl > aside:first-of-type > div:first-child > div:first-child {
+      background:transparent !important;
+      background-image:none !important;
+      box-shadow:none !important;
+      border-color:transparent !important;
+    }
+    html:not(.dark) body > div.max-w-7xl > aside:first-of-type > div:first-child > div:first-child span,
+    html:not(.dark) body > div.max-w-7xl > aside:first-of-type > div:first-child > div:first-child span span {
+      color:#fff !important;
+      text-shadow:0 1px 2px #000 !important;
+    }
+    html:not(.dark) body > div.max-w-7xl > aside:last-of-type {
+      background-image:linear-gradient(to bottom,#080808 0,#080808 100px,#fff 100px,#fff 100%) !important;
+    }
+    html.dark body > div.max-w-7xl > aside:first-of-type > div:first-child,
+    html.dark body > div.max-w-7xl > aside:first-of-type > div:first-child > div:first-child {
+      background:transparent !important;
       background-image:none !important;
     }
-    @media (max-width:1023px) {
-      body > div.max-w-7xl::before {
-        left:0 !important;
-        height:82px !important;
+    @media(max-width:1023px) {
+      body > div.max-w-7xl > aside:first-of-type,
+      body > div.max-w-7xl > aside:last-of-type { background-image:none !important; }
+      body > div.max-w-7xl > main {
+        background-image:linear-gradient(to bottom,#080808 0,#080808 82px,#fff 82px,#fff 100%) !important;
       }
-      body > div.max-w-7xl::after {
-        left:0 !important;
-        top:78px !important;
+      html.dark body > div.max-w-7xl > main {
+        background-image:linear-gradient(to bottom,#080808 0,#080808 82px,#202020 82px,#202020 100%) !important;
       }
+      body > div.max-w-7xl::after { top:78px !important; }
       body > div.max-w-7xl > main > div:first-child {
         width:calc(100% + 1.5rem) !important;
         min-height:82px !important;
         margin:-.75rem -.75rem 1rem !important;
         padding:19px 16px 13px !important;
       }
-      body > div.max-w-7xl > aside:last-of-type {
-        padding-top:82px !important;
-      }
     }
+    html:not(.dark) #mobileDrawer {
+      background:#fff !important;
+      color:#29271f !important;
+    }
+    html:not(.dark) #mobileDrawer > div:first-child > div:first-child {
+      background:#080808 !important;
+      color:#fff !important;
+      border:0 !important;
+      border-bottom:3px solid #e0b52d !important;
+    }
+    html:not(.dark) #mobileDrawer > div:first-child > div:first-child span { color:#fff !important; }
+    html:not(.dark) #mobileDrawer > div:first-child > div:first-child span span { color:#efc64b !important; }
+    html.dark #mobileDrawer { background:#202020 !important; color:#f4f0e5 !important; }
 
 </style>
 </head>
