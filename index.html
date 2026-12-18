@@ -1431,8 +1431,8 @@
     }
 
 
-    /* FINAL CEILING OVERRIDE: one continuous black band across the content area.
-       The left desktop navigation remains its existing white surface. */
+    /* FINAL FIX: paint the ceiling as one overlay above every content column.
+       The left navigation keeps its own white surface on desktop. */
     body > div.max-w-7xl {
       position:relative !important;
       isolation:isolate !important;
@@ -1440,48 +1440,34 @@
     body > div.max-w-7xl::before {
       content:"" !important;
       position:absolute !important;
-      z-index:0 !important;
       top:0 !important;
       left:16rem !important;
       right:0 !important;
       height:100px !important;
       background:#080808 !important;
+      z-index:25 !important;
       pointer-events:none !important;
     }
     body > div.max-w-7xl::after {
       content:"" !important;
       position:absolute !important;
-      z-index:40 !important;
       top:96px !important;
       left:16rem !important;
       right:0 !important;
       height:4px !important;
       background:#e0b52d !important;
-      box-shadow:0 4px 10px rgba(0,0,0,.24) !important;
+      box-shadow:0 4px 10px rgba(0,0,0,.28) !important;
+      z-index:26 !important;
       pointer-events:none !important;
     }
     body > div.max-w-7xl > main {
       position:relative !important;
-      z-index:1 !important;
-      background-color:#f5f3ec !important;
-      background-image:linear-gradient(to bottom,#080808 0,#080808 100px,transparent 100px) !important;
-    }
-    html.dark body > div.max-w-7xl > main {
-      background-color:#111827 !important;
-      background-image:linear-gradient(to bottom,#080808 0,#080808 100px,transparent 100px) !important;
-    }
-    body > div.max-w-7xl > aside:last-of-type {
-      background-color:#f8f6ef !important;
-      background-image:linear-gradient(to bottom,#080808 0,#080808 100px,transparent 100px) !important;
-      padding-top:100px !important;
-    }
-    html.dark body > div.max-w-7xl > aside:last-of-type {
-      background-color:#1f2937 !important;
-      background-image:linear-gradient(to bottom,#080808 0,#080808 100px,transparent 100px) !important;
+      z-index:auto !important;
+      background-image:none !important;
     }
     body > div.max-w-7xl > main > div:first-child {
       position:relative !important;
-      z-index:2 !important;
+      z-index:30 !important;
       box-sizing:border-box !important;
       width:calc(100% + 3rem) !important;
       min-height:100px !important;
@@ -1495,7 +1481,6 @@
       color:#fff !important;
     }
     body > div.max-w-7xl > main > div:first-child * {
-      background-color:transparent !important;
       background-image:none !important;
     }
     body > div.max-w-7xl > main > div:first-child #pageTitle,
@@ -1503,12 +1488,15 @@
     body > div.max-w-7xl > main > div:first-child h3,
     body > div.max-w-7xl > main > div:first-child h4,
     body > div.max-w-7xl > main > div:first-child span,
-    body > div.max-w-7xl > main > div:first-child i,
-    body > div.max-w-7xl > main > div:first-child button {
+    body > div.max-w-7xl > main > div:first-child i {
       color:#fff !important;
     }
-    body > div.max-w-7xl > main > div:first-child {
-      border-bottom:0 !important;
+    body > div.max-w-7xl > aside:last-of-type {
+      position:sticky !important;
+      top:0 !important;
+      z-index:auto !important;
+      padding-top:100px !important;
+      background-image:none !important;
     }
     @media (max-width:1023px) {
       body > div.max-w-7xl::before {
@@ -1518,13 +1506,6 @@
       body > div.max-w-7xl::after {
         left:0 !important;
         top:78px !important;
-      }
-      body > div.max-w-7xl > main {
-        background-color:#f5f3ec !important;
-        background-image:linear-gradient(to bottom,#080808 0,#080808 82px,transparent 82px) !important;
-      }
-      html.dark body > div.max-w-7xl > main {
-        background-color:#111827 !important;
       }
       body > div.max-w-7xl > main > div:first-child {
         width:calc(100% + 1.5rem) !important;
