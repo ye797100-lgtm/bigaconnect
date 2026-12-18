@@ -1288,6 +1288,67 @@
         padding:19px 16px 13px !important;
       }
     }
+
+    /* Final responsive correction: one ceiling layer, consistent sidebar surfaces. */
+    body > div.max-w-7xl::before { display:none !important; content:none !important; }
+    body > div.max-w-7xl > main {
+      position:relative !important; isolation:isolate !important;
+      background:transparent !important; background-image:none !important;
+    }
+    body > div.max-w-7xl > main::before {
+      content:"" !important; position:absolute !important;
+      z-index:2147483646 !important; pointer-events:none !important;
+      top:0 !important; left:0 !important; right:0 !important;
+      height:100px !important; background:#080808 !important;
+      border:0 !important; box-shadow:none !important;
+    }
+    body > div.max-w-7xl > main > div:first-child {
+      position:relative !important; z-index:2147483647 !important;
+      display:flex !important; align-items:center !important;
+      box-sizing:border-box !important; width:calc(100% + 3rem) !important;
+      min-height:100px !important; margin:-1.5rem -1.5rem 1.25rem !important;
+      padding:24px 24px 17px !important; background:#080808 !important;
+      background-image:none !important; border:0 !important;
+      border-bottom:4px solid #e0b52d !important; border-radius:0 !important;
+      box-shadow:0 5px 0 rgba(0,0,0,.24),0 11px 18px rgba(0,0,0,.22) !important;
+      color:#fff !important;
+    }
+    body > div.max-w-7xl > main > div:first-child * { background-image:none !important; }
+    body > div.max-w-7xl > main > div:first-child #pageTitle,
+    body > div.max-w-7xl > main > div:first-child h2,
+    body > div.max-w-7xl > main > div:first-child h3,
+    body > div.max-w-7xl > main > div:first-child h4,
+    body > div.max-w-7xl > main > div:first-child span,
+    body > div.max-w-7xl > main > div:first-child i { color:#fff !important; }
+    body > div.max-w-7xl > main > div:first-child > div:last-child {
+      background:linear-gradient(180deg,#292929 0%,#090909 100%) !important;
+    }
+    /* The previous mobile rule painted the drawer's whole inner wrapper black. */
+    html:not(.dark) #mobileDrawer {
+      background:#fff !important; color:#29271f !important; border-color:#eee4c8 !important;
+    }
+    html:not(.dark) #mobileDrawer > div:first-child {
+      background:transparent !important; background-image:none !important;
+      border:0 !important; box-shadow:none !important;
+    }
+    html:not(.dark) #mobileDrawer > div:first-child > div:first-child {
+      background:linear-gradient(180deg,#292929 0%,#080808 100%) !important;
+      color:#fff !important; border:0 !important;
+      border-bottom:3px solid #e0b52d !important; border-radius:0 !important;
+      box-shadow:0 3px 7px rgba(0,0,0,.22) !important;
+    }
+    html:not(.dark) #mobileDrawer > div:first-child > div:first-child span { color:#fff !important; }
+    html:not(.dark) #mobileDrawer > div:first-child > div:first-child span span { color:#efc64b !important; }
+    html.dark #mobileDrawer { background:#202020 !important; color:#f4f0e5 !important; border-color:#49443a !important; }
+    html.dark #mobileDrawer > div:first-child { background:transparent !important; background-image:none !important; }
+    @media(max-width:1023px) {
+      body > div.max-w-7xl > main::before { height:82px !important; }
+      body > div.max-w-7xl > main > div:first-child {
+        width:calc(100% + 1.5rem) !important; min-height:82px !important;
+        margin:-.75rem -.75rem 1rem !important; padding:19px 16px 13px !important;
+      }
+    }
+
 </style>
 </head>
 <body class="bg-yellow-50/30 dark:bg-gray-900 text-gray-800 dark:text-gray-100 font-sans min-h-screen transition-colors duration-200">
